@@ -262,8 +262,6 @@ export interface DialogProps extends DialogHostProps {
 }
 "#;
 
-// --- The navigator --------------------------------------------------------------
-
 /// The routes (a JS array) as values (owned), none for other values;
 /// `None` (an exception pending) when the array's length throws or is
 /// longer than [`dom::MAX_ARRAY_ITEMS`].
@@ -594,8 +592,6 @@ unsafe extern "C" fn navigate(
     reactive::finish_value(cx, UNDEFINED)
 }
 
-// --- Stack ------------------------------------------------------------------------
-
 /// `<NavStack state>{(route, index) => <NavPage …>}</NavStack>`.
 unsafe extern "C" fn stack(
     cx: *mut JsContext,
@@ -820,8 +816,6 @@ fn screen_for(cx: *mut JsContext, rendered: JsValue, popped: JsValue) -> JsValue
     }
     node
 }
-
-// --- Screen -------------------------------------------------------------------------
 
 /// The insets a screen or modal reports, with `initial` until it does:
 /// `[insets accessor, onInsets handler]` (owned).
@@ -1123,8 +1117,6 @@ unsafe extern "C" fn on_dismiss(
     }
 }
 
-// --- Handlers of the app's props -------------------------------------------------
-
 /// Sets the handler of `event` on node `id` to one calling `props[key]`
 /// (read when the event comes) with the event's arguments.
 fn forward(
@@ -1167,8 +1159,6 @@ unsafe extern "C" fn call_prop(
         r
     }
 }
-
-// --- Dialog -------------------------------------------------------------------------
 
 /// `<Dialog open onOpenChange …>`: content over everything else, in its
 /// own native window layer, while it is open: `open` is not false and the

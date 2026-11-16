@@ -706,7 +706,6 @@ impl CustomNode {
     }
 }
 
-// --- JS ---------------------------------------------------------------------
 //
 // The nodes cross as JSON (serde's form is the JS one); their TypeScript
 // types are declared here, next to the types they describe.

@@ -30,8 +30,6 @@ pub(crate) fn registry() -> Registry {
     registry
 }
 
-// --- Button: a press target with a label, and its event --------------------
-
 /// A press target with a label, drawn in full: the component benchmarks
 /// compare it with the same Button written in TSX.
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -126,8 +124,6 @@ pub(crate) fn Button(props: ButtonProps, cx: Scope<ButtonEvent>) -> impl IntoEle
         )
 }
 
-// --- Card: named slots placed around the children --------------------------
-
 /// A surface with an optional header and footer around its content.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub(crate) struct CardProps {
@@ -153,8 +149,6 @@ pub(crate) fn Card(props: CardProps) -> impl IntoElement {
                 .place(|footer| footer.flex_row().justify_end().px_4().py_3()),
         )
 }
-
-// --- Disclosure: a slot the view makes a button ------------------------------
 
 /// A trigger the app passes, made a disclosure button.
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -186,8 +180,6 @@ pub(crate) fn Disclosure(props: DisclosureProps) -> impl IntoElement {
     }))
 }
 
-// --- Field: a slot placed as it is, in a row -------------------------------
-
 /// A label the app passes before a control of fixed size, in a row.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub(crate) struct FieldProps {
@@ -212,8 +204,6 @@ pub(crate) fn Field(props: FieldProps) -> impl IntoElement {
         .child(props.hint.place(|hint| hint.px_2()))
 }
 
-// --- Group: children placed one by one --------------------------------------
-
 /// Rows, each JSX child one, divided by hairlines.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub(crate) struct GroupProps {
@@ -236,8 +226,6 @@ pub(crate) fn Group(props: GroupProps) -> impl IntoElement {
             .child(row)
     })
 }
-
-// --- ListView: a virtualized list of the app's rows -------------------------
 
 /// A scrolling list of the app's rows, padded and divided.
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -291,8 +279,6 @@ pub(crate) fn ListView(props: ListViewProps, _cx: Scope<NoEvent>) -> impl IntoEl
         },
     )
 }
-
-// --- Stepper: own state, timers, and methods on a ref -----------------------
 
 /// A number with − and + buttons, within `min`–`max`; holding a button
 /// keeps stepping.
@@ -401,8 +387,6 @@ pub(crate) fn Stepper(props: StepperProps, cx: Scope<StepperEvent>) -> impl Into
         .child(button("+", 1.0))
 }
 
-// --- TextField: an input the component controls -----------------------------
-
 /// A text input with a clear button; the app controls the text.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub(crate) struct TextFieldProps {
@@ -451,8 +435,6 @@ pub(crate) fn TextField(props: TextFieldProps, cx: Scope<TextFieldEvent>) -> imp
             },
         ))
 }
-
-// --- Pick: a value of its own until the app answers ------------------------
 
 /// A value of the app's.
 #[derive(Debug, Clone, PartialEq, Props)]
@@ -504,8 +486,6 @@ pub(crate) fn Pick(props: PickProps, cx: Scope<PickEvent>) -> impl IntoElement {
         }))
 }
 
-// --- Shortcut: a binding of the view's own ---------------------------------
-
 /// Counts the presses of a keystroke the view binds itself.
 #[derive(Debug, Clone, PartialEq, Props)]
 pub(crate) struct ShortcutProps {
@@ -521,8 +501,6 @@ pub(crate) fn Shortcut(props: ShortcutProps) -> impl IntoElement {
     on_key(&keys, move |_| count.update(|c| *c += 1));
     text(move || format!("{keys} {}", count.get()))
 }
-
-// --- Sheet: lazy children, made while it is open ----------------------------
 
 /// A panel over the screen while `open`.
 #[derive(Debug, Clone, PartialEq, Props)]

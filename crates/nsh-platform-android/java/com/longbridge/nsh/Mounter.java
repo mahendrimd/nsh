@@ -672,8 +672,6 @@ final class Mounter {
         outputs(Native.afterBatch(handle(), seq));
     }
 
-    // --- The keyboard's motion --------------------------------------------------
-
     /** How the software keyboard last moved: what curve 5 follows (`LayoutCurve::Keyboard`). */
     private TimeInterpolator keyboardInterpolator = new AccelerateDecelerateInterpolator();
     private long keyboardDuration = 250;
@@ -1405,8 +1403,6 @@ final class Mounter {
         a.start();
     }
 
-    // --- Interaction states (`active:`, `hover:`, `focus:`) ---------------
-
     private final android.util.SparseIntArray trackedStates = new android.util.SparseIntArray();
     private final android.util.SparseIntArray currentStates = new android.util.SparseIntArray();
     static final int STATE_PRESSED = 1, STATE_HOVERED = 2, STATE_FOCUSED = 4;
@@ -1890,8 +1886,6 @@ final class Mounter {
         if (out[0] != 0) host.requestFrames();
     }
 
-    // --- Navigation ----------------------------------------------------------
-
     /** Screens, header items and modals are not subviews of their parent. */
     private boolean insertHosted(int parentId, int childId, int beforeId) {
         View parent = views.get(parentId), child = views.get(childId);
@@ -2129,8 +2123,6 @@ final class Mounter {
         else host.exitApp();
     }
 
-    // --- Images ------------------------------------------------------------
-
     private void image(int id, String uri, int mode, String placeholder, int blurPx, int fadeMs) {
         View v = views.get(id);
         if (!(v instanceof ImageBox)) return;
@@ -2217,8 +2209,6 @@ final class Mounter {
         if (wants(image.id, Native.LOAD)) event(image.id, Native.LOAD, null, 0, result.width, result.height);
         if (wants(image.id, Native.LOAD_END)) event(image.id, Native.LOAD_END);
     }
-
-    // --- Inputs and commands -------------------------------------------------
 
     private void input(ByteBuffer b, Object[] objects) {
         View v = views.get(b.getInt());
@@ -2773,8 +2763,6 @@ final class Mounter {
         }
         return null;
     }
-
-    // --- Events --------------------------------------------------------------
 
     /**
      * The scroll view whose `keyboardShouldPersistTaps` "never" holds the current touch: if the touch is a tap, it

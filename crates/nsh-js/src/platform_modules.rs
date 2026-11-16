@@ -107,8 +107,6 @@ unsafe extern "C" fn nothing(
     qjs::JS_NULL
 }
 
-// --- nsh/android ------------------------------------------------------------------------
-
 /// `BackHandler`: the registry's module (`exitApp`) with listeners of the
 /// hardware back button.
 fn back_handler(cx: *mut JsContext) -> JsValue {
@@ -271,8 +269,6 @@ export interface BackListeners {
   on(event: "press", listener: () => boolean | void): () => void;
 }
 "#;
-
-// --- nsh/host ---------------------------------------------------------------------------
 
 /// `host`: the registry's module (`call`) with `available()` and the
 /// listeners of the host's events.
@@ -540,8 +536,6 @@ pub(crate) const VIDEO_TYPES: &str = r#"export interface VideoProps extends Omit
   src: string;
 }
 "#;
-
-// --- nsh/native ---------------------------------------------------------------------------
 
 /// `nativeComponent(name, { props, events })`: the component of native
 /// component `name` the embedding app registers: its own props go as

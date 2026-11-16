@@ -168,7 +168,6 @@ thread_local! {
     static ACTIVE: Cell<Option<bool>> = const { Cell::new(None) };
 }
 
-// ---------------------------------------------------------------------------
 // The environment
 
 /// What the system's settings say.
@@ -686,7 +685,6 @@ fn accent(dark: bool) -> Color {
     if dark { dark_shade } else { light }
 }
 
-// ---------------------------------------------------------------------------
 // Commands
 
 /// Opens `url` with the app registered for its scheme (`ShellExecuteW`'s
@@ -864,7 +862,6 @@ fn dialog_answer(id: u32, index: i32) -> EventPayload {
     ])
 }
 
-// ---------------------------------------------------------------------------
 // Overlays
 
 /// A dialog over a surface.
@@ -1059,7 +1056,6 @@ fn fade(surface: &Rc<Surface>, serial: u64, to: f32, secs: f64, remove: bool) {
     });
 }
 
-// ---------------------------------------------------------------------------
 // Drawing helpers
 
 /// One piece of text laid out by DirectWrite.
@@ -1270,7 +1266,6 @@ impl Palette {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Dialog layout
 
 /// Sizes of dialogs (points), after Windows 11's content dialog.
@@ -1550,7 +1545,6 @@ fn step_focus(order: &[usize], current: Option<usize>, step: isize) -> Option<us
     Some(order[next as usize])
 }
 
-// ---------------------------------------------------------------------------
 // Dialogs
 
 /// What a press on a dialog started on.
@@ -2097,7 +2091,6 @@ pub(crate) fn key(surface: &Rc<Surface>, event: &KeyEvent) -> bool {
     }
 }
 
-// ---------------------------------------------------------------------------
 // The clipboard
 
 /// Puts `text` on the clipboard (Unicode text).

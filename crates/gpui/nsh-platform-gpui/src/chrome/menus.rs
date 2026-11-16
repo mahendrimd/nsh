@@ -394,8 +394,6 @@ fn hit(geoms: &[Option<&Geom>], p: (f32, f32)) -> Hit {
     Hit::Outside
 }
 
-// --- Opening and closing ----------------------------------------------------------------
-
 /// Tells the app its context menu closed (`Menu.popup`'s promise
 /// settles).
 fn closed_event(surface: &Surface) {
@@ -729,8 +727,6 @@ fn activate(surface: &Rc<Surface>, level: usize, row: usize, keyboard: bool) {
     }
 }
 
-// --- Keys -------------------------------------------------------------------------------
-
 /// A key down while a menu is open (all of them are the menu's), or F10
 /// opening the menu bar's first menu.
 pub(super) fn key(surface: &Rc<Surface>, event: &KeyEvent) -> bool {
@@ -877,8 +873,6 @@ pub(super) fn mnemonic(surface: &Rc<Surface>, pressed: &Shortcut) -> bool {
     index.is_some_and(|i| open_bar(surface, i, true))
 }
 
-// --- The mouse --------------------------------------------------------------------------
-
 /// The menu bar's item at `p`, if any.
 fn bar_item_at(surface: &Surface, p: (f32, f32)) -> Option<usize> {
     surface
@@ -976,8 +970,6 @@ fn mouse_released(surface: &Rc<Surface>, p: (f32, f32)) {
         activate(surface, l, r, false);
     }
 }
-
-// --- Drawing ----------------------------------------------------------------------------
 
 /// The width of `text` in the menus' font.
 fn text_width(window: &Window, text: &str) -> f32 {

@@ -114,8 +114,6 @@ pub(crate) fn amount(s: &str) -> Option<f32> {
     }
 }
 
-// --- Flex -----------------------------------------------------------------
-
 /// CSS's `flex` shorthand, `none | <grow> <shrink>? || <basis>` and the
 /// keywords: its grow and shrink factors and its basis as written (`None`:
 /// 0, which a shorthand without one sets). Factors are unitless numbers of
@@ -153,8 +151,6 @@ pub(crate) fn flex(s: &str) -> Option<(f32, f32, Option<&str>)> {
 fn basis(w: &str) -> Option<&str> {
     (number(w).is_none() && !w.starts_with('-')).then_some(w)
 }
-
-// --- Colors ---------------------------------------------------------------
 
 /// Whether `s` is CSS's `currentColor` keyword (ASCII case insensitive, as
 /// CSS keywords are).
@@ -573,8 +569,6 @@ impl Color {
         Color(self.0 & 0xffff_ff00 | a)
     }
 }
-
-// --- Shadows, gradients, filters --------------------------------------------
 
 use crate::{
     effects::{BoxShadow, ColorStop, Filter, Gradient, GradientKind, GradientSize},

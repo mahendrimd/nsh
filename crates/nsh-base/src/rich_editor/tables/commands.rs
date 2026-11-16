@@ -96,8 +96,6 @@ fn with_tr(
     true
 }
 
-// --- Columns ---------------------------------------------------------------------
-
 /// Adds a column at `col` of the table `rect` describes, in `tr`: cells of
 /// the type of the column next to it (plain cells next to a header
 /// column at the table's edge), widening cells spanning across `col`.
@@ -250,8 +248,6 @@ pub fn delete_column() -> BoxCommand {
         })
     })
 }
-
-// --- Rows ------------------------------------------------------------------------
 
 /// Adds a row at `row` of the table `rect` describes, in `tr`: cells of
 /// the types of the row next to it (plain cells next to a header row at
@@ -429,8 +425,6 @@ pub fn delete_row() -> BoxCommand {
         })
     })
 }
-
-// --- Merging and splitting -------------------------------------------------------------
 
 // A cell holding one empty textblock.
 fn is_empty(cell: &Node) -> bool {
@@ -648,8 +642,6 @@ pub fn merge_or_split() -> BoxCommand {
     })
 }
 
-// --- Attributes and headers ------------------------------------------------------------
-
 /// Sets the attribute `name` of the selected cells to `value`
 /// (`setCellAttribute`); does not apply when the selection's cell has it
 /// already.
@@ -808,8 +800,6 @@ pub fn toggle_header_cell() -> BoxCommand {
     })
 }
 
-// --- Moving between cells ----------------------------------------------------------------
-
 // The cell after (or before) the one `cell` points at, in reading order
 // (prosemirror-tables' `findNextCell`).
 fn find_next_cell(cell: &crate::rich_editor::model::ResolvedPos, dir: i32) -> Option<usize> {
@@ -938,8 +928,6 @@ pub fn delete_table_when_all_cells_selected() -> BoxCommand {
     })
 }
 
-// --- Inserting tables and selecting cells -----------------------------------------------
-
 /// A table of `rows` × `cols` empty cells, the first row of header cells
 /// when `with_header_row` (Tiptap's `createTable`).
 pub fn create_table(
@@ -1044,8 +1032,6 @@ pub fn fix_tables_command() -> BoxCommand {
         true
     })
 }
-
-// --- Moving rows and columns -----------------------------------------------------------
 
 // The smallest span of rows (or columns) holding `index` that no cell
 // crosses.
@@ -1249,8 +1235,6 @@ fn replace_table(
     })
 }
 
-// --- Sizes ---------------------------------------------------------------------------
-
 /// Sets the width of column `col` of the table at `table` (the one around
 /// the selection when none) to `width` (none: as wide as its content):
 /// the `colwidth` of each cell covering the column (`setColumnWidth`).
@@ -1322,8 +1306,6 @@ pub fn set_row_height(table: Option<usize>, row: usize, height: Option<Points>) 
         })
     })
 }
-
-// --- By name ------------------------------------------------------------------------------
 
 fn arg_usize(args: &Value, key: &str) -> Result<Option<usize>, String> {
     match args.get(key).filter(|v| !v.is_null()) {

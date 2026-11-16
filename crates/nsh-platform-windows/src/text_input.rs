@@ -908,8 +908,6 @@ fn dwrite_align(config: &InputConfig) -> DWRITE_TEXT_ALIGNMENT {
     }
 }
 
-// --- Focus -------------------------------------------------------------------
-
 /// A surface's focused field, and whether its window is active.
 #[derive(Default)]
 struct Focus {
@@ -1088,8 +1086,6 @@ fn set_focus(surface: &Rc<Surface>, view: Option<&NshView>) {
     blink::update();
 }
 
-// --- The IME -----------------------------------------------------------------
-
 /// Enables the IME while an editable, non-secure field has the focus.
 fn update_ime(surface: &Surface) {
     let hwnd = surface.hwnd();
@@ -1165,8 +1161,6 @@ pub(crate) fn ime(
         Some(unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) })
     }
 }
-
-// --- Edits and events ----------------------------------------------------------
 
 /// Sends `kind` if JS listens to it.
 fn send(
@@ -1345,8 +1339,6 @@ fn return_key(behavior: SubmitBehavior, multiline: bool, modifiers: Modifiers) -
         SubmitBehavior::BlurAndSubmit | SubmitBehavior::Newline => Some(true),
     }
 }
-
-// --- Contracts -----------------------------------------------------------------
 
 /// Sets up an input view.
 pub(crate) fn create(surface: &Rc<Surface>, view: &NshView) {

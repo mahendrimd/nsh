@@ -74,7 +74,6 @@ fn readable_controller_of(cx: Ctx, r: Raw) -> R<V> {
     readable::controller_of(cx, r)
 }
 
-/// SetBackpressure.
 fn set_backpressure(cx: Ctx, s: Raw, backpressure: bool) -> R<()> {
     let old = {
         let mut st = stream(cx, s)?;

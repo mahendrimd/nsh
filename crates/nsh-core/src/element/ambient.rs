@@ -149,8 +149,6 @@ impl EnvSignals {
     }
 }
 
-// --- What the core sets ------------------------------------------------------
-
 impl super::Runtime {
     /// The executor of tasks and actions.
     pub(crate) fn set_services(&self, executor: Rc<Executor>) {
@@ -290,8 +288,6 @@ pub(super) fn executor() -> Rc<Executor> {
 fn act(action: Action) {
     executor().act(action);
 }
-
-// --- The environment ---------------------------------------------------------
 
 /// The surface's size in points (TS: `windowSize()`).
 pub fn window() -> Size<Points> {
@@ -593,8 +589,6 @@ pub(crate) fn insets_of(host: NodeId) -> EdgeInsets {
     });
     signal.get()
 }
-
-// --- Services ----------------------------------------------------------------
 
 /// Shows `dialog` (an alert, or with `sheet` an action sheet); await the
 /// answer in a task.
@@ -1281,8 +1275,6 @@ pub fn set_builtin_scrollbars(source: super::ScrollbarSource, theme: Option<supe
     act(Action::BuiltInScrollbars(source, theme));
 }
 
-// --- Tasks and timers --------------------------------------------------------
-
 /// A running task ([`spawn`]): it ends with the owner it was made under, or
 /// when [`Spawned::cancel`] is called. Awaiting it gives its output.
 pub struct Spawned<T>(task::Task<T>);
@@ -1564,8 +1556,6 @@ where
 {
     tokio::spawn(future)
 }
-
-// --- Handles -----------------------------------------------------------------
 
 /// An animated value starting at `value` (TS: `createAnimatedValue`): bind
 /// it to styles, drags, scroll offsets or drawings, animate it from handlers

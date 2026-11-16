@@ -149,8 +149,6 @@ fn session_to_js<'a>(
     )
 }
 
-// --- Schemas ---------------------------------------------------------------
-
 /// A document schema: the node and mark types a rich text editor's
 /// documents are made of, and the formats documents read from and write
 /// to with it.
@@ -287,8 +285,6 @@ impl SchemaArg {
         }
     }
 }
-
-// --- Editors ----------------------------------------------------------------
 
 /// The event `on` hears after every change (its overload for it).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PropEnum)]
@@ -1059,8 +1055,6 @@ fn named(name: &str, args: JsonValue) -> RichCommand {
 fn attrs_value(attrs: Option<AttrsJson>) -> JsonValue {
     attrs.map_or(JsonValue::Null, |a| a.0)
 }
-
-// --- The functions -----------------------------------------------------------
 
 /// The rich text editor's functions.
 #[module]

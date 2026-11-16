@@ -537,8 +537,6 @@ fn place_traffic_lights(surface: &Surface, id: NodeId, bar: &TitleBar, window: &
     }
 }
 
-// --- Commands ---------------------------------------------------------------------------
-
 /// A desktop command on the root: the app's menus, tray and shortcuts, and
 /// the main window's attributes and requests.
 pub(crate) fn command(surface: &Rc<Surface>, command: &DesktopCommand) {
@@ -794,8 +792,6 @@ fn controls_origin(
     NSPoint::new(x, y)
 }
 
-// --- Drag regions -----------------------------------------------------------------------
-
 /// A left press at `(x, y)` (root coordinates): on a view marked
 /// `windowDrag`, it moves (or, double-clicked, zooms) the window; true
 /// when it did, and the press is not the app's.
@@ -821,8 +817,6 @@ pub(crate) fn mouse_down(surface: &Surface, event: &NSEvent, x: f32, y: f32) -> 
     }
     true
 }
-
-// --- Menus ------------------------------------------------------------------------------
 
 /// The target of `surface`'s menu items.
 fn target(surface: &Surface) -> Retained<MenuTarget> {

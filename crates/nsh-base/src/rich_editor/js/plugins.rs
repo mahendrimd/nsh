@@ -48,8 +48,6 @@ use crate::rich_editor::{
     },
 };
 
-// --- Calls from JS ---------------------------------------------------------
-
 thread_local! {
     /// How deep the engine thread is in a synchronous call from JS into
     /// the editor's API: hooks are called on the spot only then.
@@ -158,8 +156,6 @@ impl Drop for HookRef {
         }
     }
 }
-
-// --- Transactions as JSON -----------------------------------------------------
 
 fn origin_json(origin: &TransactionOrigin) -> String {
     match origin {
@@ -273,8 +269,6 @@ pub(crate) fn transaction_from_json(
     tr.set_origin(origin);
     Ok(tr)
 }
-
-// --- Plugins as data ------------------------------------------------------------
 
 /// Which plugin a [`RichPluginSpec`] makes.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, PropEnum)]
@@ -627,8 +621,6 @@ pub(crate) fn resolve_plugins(
     }
     Ok(out)
 }
-
-// --- Plugins whose hooks are the app's ------------------------------------------
 
 /// A decoration as data: what `editor.setDecorations` takes.
 #[derive(Debug, Clone, Default, PartialEq, JsObject)]

@@ -89,8 +89,6 @@ impl CommandRegistry {
     }
 }
 
-// --- Reading arguments -------------------------------------------------------
-
 /// The arguments of a named command, read with errors that name it.
 struct Args<'a> {
     name: &'a str,

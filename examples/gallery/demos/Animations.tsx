@@ -32,8 +32,6 @@ function useWidth() {
   return [width, ({ bounds }: { bounds: Bounds }) => width.set(bounds.size.width)] as const;
 }
 
-// --- Hero -------------------------------------------------------------------
-
 /** An orbit, pulsing rings and a breathing core: three loops, started once. */
 function Hero() {
   const spin = createAnimatedValue(0);
@@ -130,8 +128,6 @@ function Hero() {
     </Card>
   );
 }
-
-// --- Motion presets ---------------------------------------------------------
 
 type MotionKind = MotionPreset["kind"];
 
@@ -258,8 +254,6 @@ function MotionPresets() {
   );
 }
 
-// --- Staggered entrance -----------------------------------------------------
-
 const BARS = [0.5, 0.78, 0.42, 1, 0.62, 0.88, 0.55];
 type StaggerOrigin = "first" | "center" | "last";
 
@@ -320,8 +314,6 @@ function StaggeredEntrance() {
     </Card>
   );
 }
-
-// --- Keyframes ----------------------------------------------------------------
 
 const MOON = 52;
 const PHASES = 8;
@@ -478,8 +470,6 @@ function Keyframes() {
   );
 }
 
-// --- Aurora -------------------------------------------------------------------
-
 /** The blobs: where each rests, its colors in each appearance and the path it
  * drifts along, there and back. */
 const blobs: { left: `${number}%`; top: number; size: number; light: string; dark: string; duration: number; keyframes: MotionSpec["keyframes"] }[] = [
@@ -554,8 +544,6 @@ function Aurora() {
     </Card>
   );
 }
-
-// --- Easing -----------------------------------------------------------------
 
 type Fn = (t: number) => number;
 const out = (f: Fn): Fn => (t) => 1 - f(1 - t);
@@ -824,8 +812,6 @@ function Chip(props: { label: string; active?: boolean; onPress: () => void }) {
   );
 }
 
-// --- Composition -------------------------------------------------------------
-
 /** sequence, parallel, stagger and loop, with stop and reset. */
 function Composition() {
   const ys = tones().map(() => createAnimatedValue(0));
@@ -920,8 +906,6 @@ function Composition() {
     </Card>
   );
 }
-
-// --- Springs ----------------------------------------------------------------
 
 const springs: { label: string; stiffness: number; damping: number; tone: keyof Palette }[] = [
   { label: "Gentle", stiffness: 120, damping: 14, tone: "info" },
@@ -1035,8 +1019,6 @@ function Springs() {
   );
 }
 
-// --- Interpolation ----------------------------------------------------------
-
 /** A dial's ticks and labels, drawn once. */
 function DialFace(props: { size: number }) {
   return (
@@ -1143,8 +1125,6 @@ function Interpolations() {
   );
 }
 
-// --- diffClamp --------------------------------------------------------------
-
 /** A header that hides while the list scrolls up and comes back as it
  * scrolls down: `diffClamp` of the scroll offset, natively. */
 function HidingHeader() {
@@ -1243,8 +1223,6 @@ function BoundedDrag() {
     </Card>
   );
 }
-
-// --- Layout animation -------------------------------------------------------
 
 const presets: Record<"spring" | "ease" | "linear", LayoutAnimationConfig> = {
   spring: LayoutAnimation.Presets.spring,

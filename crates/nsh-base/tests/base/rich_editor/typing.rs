@@ -558,8 +558,6 @@ fn backspace_on_a_selected_atom_deletes_it() {
     see(&mut app, &tree(r#"doc(paragraph("before"), paragraph)"#));
 }
 
-// Helpers.
-
 #[derive(Clone, PartialEq, Props)]
 struct ConfiguredProps {
     session: Option<EditorSession>,

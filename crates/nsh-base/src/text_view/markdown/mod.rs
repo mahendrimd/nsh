@@ -462,8 +462,6 @@ impl<'a> Converter<'a> {
             .find_map(|p| p.inline(node, &mut cx))
     }
 
-    // --- Blocks -------------------------------------------------------------
-
     fn blocks_into(&mut self, nodes: &[Node], out: &mut Vec<Block>) {
         // The tree is read recursively, as it is shown: deeper content is
         // its text, so no input runs the stack out.
@@ -737,8 +735,6 @@ impl<'a> Converter<'a> {
         out.extend(element);
         Some(close)
     }
-
-    // --- Inline content -----------------------------------------------------
 
     /// The inline content of a block: patterns applied.
     fn content(&mut self, nodes: &[Node]) -> Vec<Inline> {

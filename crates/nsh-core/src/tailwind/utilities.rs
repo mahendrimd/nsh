@@ -820,8 +820,6 @@ impl Parts {
     }
 }
 
-// --- Values -----------------------------------------------------------------
-
 /// `[...]` contents with `_` as spaces (`\_` stays an underscore).
 fn arbitrary(v: &str) -> Option<String> {
     let inner = v.strip_prefix('[')?.strip_suffix(']')?;
@@ -1210,8 +1208,6 @@ fn scale_factor(v: &str) -> Option<f32> {
         int(v).map(|n| n / 100.0)
     }
 }
-
-// --- Utilities --------------------------------------------------------------
 
 /// Parses one utility.
 pub(crate) fn parse(theme: &Theme, utility: &str) -> Option<Vec<Decl>> {

@@ -417,8 +417,6 @@ impl DockAreaLayout {
     }
 }
 
-// --- JS ---------------------------------------------------------------------
-
 /// How deep a [`DockNode`] from JS may nest: far beyond any real layout,
 /// and a bound on the recursion that reads it.
 const MAX_DEPTH: usize = 32;

@@ -225,7 +225,6 @@ mod win {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Styles
 
 fn paint(code: &str, text: impl Display) -> String {
@@ -344,7 +343,6 @@ pub(crate) fn duration(d: Duration) -> String {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Lines
 
 /// What is printed, and the spinner drawn below it.
@@ -640,7 +638,6 @@ pub(crate) fn choose(question: &str, options: &[(&str, &str)]) -> anyhow::Result
     }
 }
 
-// ---------------------------------------------------------------------------
 // Steps
 
 /// A step that takes a while: a spinner line while it runs (on a terminal),
@@ -734,7 +731,6 @@ fn spin() {
     });
 }
 
-// ---------------------------------------------------------------------------
 // Tools
 
 /// A failure whose details (a tool's output) are printed below its

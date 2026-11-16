@@ -127,8 +127,6 @@ unsafe impl<T> Send for Shared<T> {}
 // SAFETY: as above.
 unsafe impl<T> Sync for Shared<T> {}
 
-// --- Custom fonts ---------------------------------------------------------------------
-
 /// Fonts registered by any engine (`register_font`): one collection every
 /// engine searches before the system's.
 struct Registry {
@@ -215,8 +213,6 @@ fn custom_collection() -> Option<IDWriteFontCollection> {
     let registry = REGISTRY.lock().unwrap_or_else(|e| e.into_inner());
     registry.0.collection.as_ref().and_then(|c| c.cast().ok())
 }
-
-// --- Fonts ------------------------------------------------------------------------------
 
 /// The family of the system's UI font (the message font: Segoe UI).
 pub(crate) fn ui_family() -> Arc<str> {
@@ -384,8 +380,6 @@ impl std::fmt::Debug for Shared<IDWriteFontFace> {
     }
 }
 
-// --- The final layout ---------------------------------------------------------------------
-
 /// A layer of a color glyph run (an emoji's colored parts).
 struct Layer {
     face: Shared<IDWriteFontFace>,
@@ -494,8 +488,6 @@ pub(crate) struct WinLayout {
     /// is not at hand there).
     inline: Vec<Inline>,
 }
-
-// --- Recording ------------------------------------------------------------------------------
 
 /// A glyph run as DirectWrite drew it.
 struct RawRun {
@@ -746,8 +738,6 @@ impl IDWriteInlineObject_Impl for Placeholder_Impl {
         Ok(())
     }
 }
-
-// --- The engine ---------------------------------------------------------------------------
 
 /// A span's line box: its primary font's ascent and descent (points) and
 /// its `lineHeight` (0: the font's).
@@ -2068,8 +2058,6 @@ impl TextEngine for DWriteTextEngine {
     }
 }
 
-// --- Drawing --------------------------------------------------------------------------------
-
 /// The text a view draws.
 pub(crate) struct DrawnText {
     /// What it says (spans, colors).
@@ -2685,8 +2673,6 @@ pub(crate) fn caret_at(state: &ViewState, x: f32, y: f32) -> Option<u32> {
     let (x, y) = (x - drawn.content.origin.x.0, y - drawn.content.origin.y.0);
     Some(layout.hit_test(x, y).offset)
 }
-
-// --- Selection ----------------------------------------------------------------------
 
 /// How far (points) the mouse moves on selectable text before a drag
 /// selects: past input's press slop where the press would fire (a link, an

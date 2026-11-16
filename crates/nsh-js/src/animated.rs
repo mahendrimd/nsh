@@ -962,8 +962,6 @@ pub(crate) fn finished(
     }
 }
 
-// --- Composite animations --------------------------------------------------------
-
 /// A composite of `spec` (taken) animating `values` (taken).
 fn composite(cx: *mut JsContext, spec: JsValue, values: Vec<JsValue>) -> JsValue {
     let c = classes(cx);
@@ -1383,8 +1381,6 @@ fn stagger_from(cx: *mut JsContext, config: JsValue) -> nsh_core::animation::Sta
     free(cx, from);
     r
 }
-
-// --- Keyframes and motions ---------------------------------------------------------
 
 /// A keyframes composite on value `value`: `config` is `{ keyframes,
 /// duration, delay, easing, iterations, direction }` (copied).
@@ -1834,8 +1830,6 @@ fn class_function(cx: *mut JsContext, name: &CStr, f: Native, proto_index: usize
         func
     }
 }
-
-// --- Easing and LayoutAnimation ------------------------------------------------------
 
 /// The core's animation tables as JS (cached JSON, converted on use).
 fn table(cx: *mut JsContext, key: &str) -> JsValue {

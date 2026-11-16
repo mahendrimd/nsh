@@ -437,8 +437,6 @@ pub(crate) const REPLY_TIMEOUT: Duration = Duration::from_secs(30);
 /// with [`CancelReason::Timeout`].
 pub(crate) const OFFER_TIMEOUT: Duration = Duration::from_secs(60);
 
-// --- The platform's events ---------------------------------------------------
-
 /// A download the platform holds ([`crate::EventKind::DownloadOffer`]).
 #[doc(hidden)]
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -594,8 +592,6 @@ pub(crate) fn parse_end(value: &JsonValue) -> Option<DownloadEnd> {
     Some(DownloadEnd { id, outcome })
 }
 
-// --- The app's events --------------------------------------------------------
-
 /// The destination an automatic download goes to: the app's data directory's
 /// `downloads/<id>/<filename>` (the leaf's parent is made by the file
 /// layer). `None` when the app has no data directory.
@@ -621,8 +617,6 @@ pub(crate) fn automatic_destination(id: &str, filename: &str) -> Option<Download
         dir.join("downloads").join(component).join(name),
     ))
 }
-
-// --- The file layer ----------------------------------------------------------
 
 /// The downloads' files: a private staging directory beside the
 /// destination, an atomic publish, and cleanup of exactly what this module
@@ -938,8 +932,6 @@ pub(crate) mod files {
         }
     }
 }
-
-// --- The coordinator ---------------------------------------------------------
 
 mod coordinator;
 mod shutdown;

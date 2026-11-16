@@ -259,10 +259,6 @@ html.light:root {
   color-scheme: light;
 }
 
-/* ====================================================================
-   Base
-   ==================================================================== */
-
 /* The page's scrollbar keeps its gutter whether or not the page scrolls, so
    the layout's width stays the same between short and long pages and while a
    dialog of the web player locks the page (`overflow: hidden` on <html>,
@@ -359,10 +355,6 @@ html[dir="rtl"] .doc-pager__arrow { display: inline-block; transform: scaleX(-1)
 .astro-code span[style*="color:#7d4e00" i] { color: var(--code-property) !important; }
 .astro-code span[style*="color:#0a7285" i] { color: var(--code-type) !important; }
 .astro-code span[style*="color:#cf222e" i] { color: var(--code-deletion) !important; }
-
-/* ====================================================================
-   Top bar
-   ==================================================================== */
 
 .site-nav {
   position: sticky;
@@ -558,10 +550,6 @@ html[dir="rtl"] .doc-pager__arrow { display: inline-block; transform: scaleX(-1)
   .site-nav__versions { display: none; }
 }
 
-/* ====================================================================
-   Search dialog (Pagefind)
-   ==================================================================== */
-
 #search-modal { display: none; }
 #search-modal[open] {
   display: flex;
@@ -606,10 +594,6 @@ html[dir="rtl"] .doc-pager__arrow { display: inline-block; transform: scaleX(-1)
 #search-ui .pagefind-ui__result-link { color: var(--foreground); font-weight: 560; }
 #search-ui .pagefind-ui__result-excerpt { color: var(--muted-foreground); font-size: 0.85rem; }
 #search-ui mark { border-radius: 3px; background: color-mix(in srgb, var(--citrus) 22%, transparent); color: var(--foreground); }
-
-/* ====================================================================
-   Docs shell: sidebar · article · on this page
-   ==================================================================== */
 
 .docs-layout {
   display: flex;
@@ -782,10 +766,6 @@ html[dir="rtl"] .doc-pager__arrow { display: inline-block; transform: scaleX(-1)
   .docs-sidebar { margin-inline: -1rem; padding-inline: 1rem; }
   .docs-sidebar[data-mobile-open="true"] nav { padding-inline: 1rem; }
 }
-
-/* ====================================================================
-   Article
-   ==================================================================== */
 
 .doc-header { margin-bottom: 1.25rem; }
 .doc-header__kicker {
@@ -1145,10 +1125,6 @@ html[lang^="zh"] .toc__label { letter-spacing: 0.05em; }
   .doc-pager > span:empty { display: none; }
 }
 
-/* ====================================================================
-   Phone frame and demo panels (markup from src/lib/demo.js)
-   ==================================================================== */
-
 /* The app renders at `--phone-w`×`--phone-h` points; `--phone-scale`
    shrinks the whole device, iframe included, so the app keeps its own layout
    width (the home page's phone; demo panels show the app at its real size). */
@@ -1319,10 +1295,6 @@ html[lang^="zh"] .toc__label { letter-spacing: 0.05em; }
   .demo__file { display: none; }
   .demo__stage { padding: 0.75rem 0.5rem; }
 }
-
-/* ====================================================================
-   Footer
-   ==================================================================== */
 
 .site-footer {
   display: grid;

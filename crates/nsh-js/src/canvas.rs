@@ -1275,8 +1275,6 @@ fn class_function(
     }
 }
 
-// --- Canvas ------------------------------------------------------------------------
-
 /// `<Canvas draw={(cx, size) => …}>`: a view drawn with a 2D context.
 /// `draw` runs once the size is known, and again when the size or the
 /// signals it reads change; animated values passed as numbers or colors

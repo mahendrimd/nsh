@@ -1720,7 +1720,6 @@ fn input(e: &mut Encoded, c: &InputConfig) {
     e.bool(c.replaced);
 }
 
-// --- Canvas drawings (`CanvasPainter.java`) ---------------------------------
 //
 // A word count, then the operations as 32-bit words: operation codes as in
 // `nsh_core::js::canvas` (`CV_*`), numbers as float bits, animated value

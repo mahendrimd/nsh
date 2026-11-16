@@ -105,8 +105,6 @@ use crate::resizable::{
 /// Below this width of its own the area presents itself compactly.
 const COMPACT_WIDTH: Points = px(600.0);
 
-// --- The values JS exchanges ------------------------------------------------
-
 /// A panel, as `renderPanel` renders it.
 #[derive(Clone, Debug, Default, PartialEq, JsObject)]
 #[non_exhaustive]
@@ -243,8 +241,6 @@ impl DockTarget {
         }
     }
 }
-
-// --- The component ----------------------------------------------------------
 
 /// The props of [`DockArea`].
 #[derive(Debug, Clone, Copy, PartialEq, Props)]
@@ -576,8 +572,6 @@ pub(crate) fn area_view(a: AreaCx) -> View {
         .child(super::tab_group::drop_indicator(a))
         .child(drag_preview(a))
 }
-
-// --- The area's state -------------------------------------------------------
 
 /// What a drag of a tab is about, and where it would land.
 #[derive(Clone, Debug, PartialEq)]
@@ -1004,8 +998,6 @@ impl AreaCx {
     }
 }
 
-// --- The full presentation --------------------------------------------------
-
 fn regular_view(a: AreaCx) -> impl IntoElement {
     let zoomed = move || a.zoomed.get();
     view()
@@ -1180,8 +1172,6 @@ fn split_view(a: AreaCx, node: NodeId) -> AnyElement {
         ));
     group.into_element()
 }
-
-// --- Docks ------------------------------------------------------------------
 
 /// The dock at `placement`, while the area has one: a frame as wide (or
 /// tall) as the dock, its chrome and its layout, and the handle that
@@ -1392,8 +1382,6 @@ fn end_dock_drag(a: AreaCx, placement: DockPlacement, raw: Points) {
     let size = dock_sizing(a, placement).clamp(raw);
     a.edit(|area| area.set_dock_size(placement, size));
 }
-
-// --- The drag preview -------------------------------------------------------
 
 /// What follows the pointer while a tab is dragged: the app's
 /// `renderDragPreview`, in an overlay at the pointer that takes no touches.

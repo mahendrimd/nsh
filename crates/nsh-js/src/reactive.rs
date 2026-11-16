@@ -421,8 +421,6 @@ fn call(cx: *mut JsContext, f: JsValue, args: &mut [JsValue]) -> Result<JsValue,
     }
 }
 
-// --- The JS objects -------------------------------------------------------
-
 /// The node a signal / setter / memo object names, if it is still live.
 unsafe fn node_of(cx: *mut JsContext, obj: JsValue, class: qjs::JSClassID) -> Option<u32> {
     // SAFETY: an object of `class` holds a packed handle.
@@ -569,8 +567,6 @@ fn object(cx: *mut JsContext, class: qjs::JSClassID, id: u32) -> JsValue {
         obj
     }
 }
-
-// --- Natives --------------------------------------------------------------
 
 pub(crate) fn arg(argc: c_int, argv: *mut JsValue, i: usize) -> JsValue {
     if (i as c_int) < argc {
@@ -1049,8 +1045,6 @@ unsafe extern "C" fn is_accessor(
     if yes { qjs::JS_TRUE } else { qjs::JS_FALSE }
 }
 
-// --- `nsh`'s API ------------------------------------------------------------
-
 /// `signal(value, options)`: a signal object, read by calling it.
 pub(crate) unsafe extern "C" fn signal(
     cx: *mut JsContext,
@@ -1276,8 +1270,6 @@ unsafe extern "C" fn effect_run(
     }
     UNDEFINED
 }
-
-// --- For the renderer -------------------------------------------------------
 
 /// Makes a render effect running `func` (owned) under the current owner,
 /// runs it, and returns the value of that first run (owned).

@@ -45,8 +45,6 @@ use crate::rich_editor::{
     },
 };
 
-// --- Options -----------------------------------------------------------------
-
 fn opt_bool(options: &Value, key: &str, default: bool) -> bool {
     options.get(key).and_then(Value::as_bool).unwrap_or(default)
 }
@@ -107,8 +105,6 @@ fn insert_node(schema: &Schema, content: Value) -> Result<BoxCommand, String> {
     let fragment = content_fragment(schema, &content)?;
     Ok(tiptap::insert_content(fragment, Default::default()))
 }
-
-// --- The pieces, as functions of the schema ------------------------------------
 
 /// The history's bindings: `Mod-z` undo, `Shift-Mod-z` / `Mod-y` redo, and
 /// the Russian layout's `Mod-я` / `Shift-Mod-я`.
@@ -465,8 +461,6 @@ pub fn mark_paste_rules(schema: &Schema, name: &str) -> Vec<PasteRule> {
         })
         .collect()
 }
-
-// --- The extensions ------------------------------------------------------------
 
 /// The core keymap (Tiptap's core `keymap` extension): Enter, Backspace,
 /// Delete, select all and the platform's editing keys, and the

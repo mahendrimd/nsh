@@ -124,7 +124,6 @@ thread_local! {
     static NEXT_SERIAL: Cell<u64> = const { Cell::new(1) };
 }
 
-// ---------------------------------------------------------------------------
 // The environment
 
 /// What this module knows of a surface's window.
@@ -1415,7 +1414,6 @@ mod os {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Commands
 
 /// A command not addressed to a kind of view.
@@ -1783,7 +1781,6 @@ fn dialog_answer(id: u32, index: i32) -> EventPayload {
     ])
 }
 
-// ---------------------------------------------------------------------------
 // Overlays
 
 /// A dialog over a surface.
@@ -1973,7 +1970,6 @@ fn fade(surface: &Rc<Surface>, serial: u64, to: f32, secs: f64, remove: bool) {
     });
 }
 
-// ---------------------------------------------------------------------------
 // Drawing helpers
 
 /// One piece of text in the UI font, shaped by GPUI's text system when
@@ -2212,7 +2208,6 @@ fn accent_shades(accent: Color, dark: bool) -> (Color, Color) {
     (fill, text)
 }
 
-// ---------------------------------------------------------------------------
 // Dialog layout
 
 /// Sizes of dialogs (points), after Windows 11's content dialog.
@@ -2492,7 +2487,6 @@ fn step_focus(order: &[usize], current: Option<usize>, step: isize) -> Option<us
     Some(order[next as usize])
 }
 
-// ---------------------------------------------------------------------------
 // Dialogs
 
 /// What a press on a dialog started on.

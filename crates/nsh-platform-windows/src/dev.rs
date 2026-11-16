@@ -602,7 +602,6 @@ fn hide_error(ui: &RefCell<DevUi>) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Drawing
 
 const WHITE: Color = Color::rgba(255, 255, 255, 255);
@@ -991,7 +990,6 @@ impl Hosted for ErrorOverlay {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Text helpers (pure, tested)
 
 /// The message as the overlay shows it: terminal color codes removed

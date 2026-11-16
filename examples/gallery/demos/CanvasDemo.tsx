@@ -59,7 +59,6 @@ function reveal(duration = 900) {
   return { t, replay };
 }
 
-// ---------------------------------------------------------------------------
 // A dial: a tick ring, a hatched red zone, a gradient sweep and a needle, all
 // bound to one animated value. Springing it moves the needle on the UI thread.
 
@@ -185,7 +184,6 @@ function Dial() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // An area chart: gradient fill, a line, a dashed average, a hatched window,
 // labels measured with measureText. New data sweeps in natively.
 
@@ -301,7 +299,6 @@ function AreaChart() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // A ridgeline: one smooth curve per day, overlapping, each a low-alpha fill.
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -396,7 +393,6 @@ function Ridgeline() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // A dot matrix: uptime per hour block, a pulse on the newest dot (native loop).
 
 /** The dot levels, from none to full (call in a reactive scope). */
@@ -453,7 +449,6 @@ function DotMatrix() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // A dumbbell plot: before → after per row, the after dots travel natively
 // (one value, staggered through each row's input range).
 
@@ -541,7 +536,6 @@ function Dumbbell() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // A clock: transforms, save / restore, a second hand rotating natively.
 
 function Clock() {
@@ -615,7 +609,6 @@ function Clock() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Path2D: SVG path data, filled or stroked.
 
 /** A glyph's side: a terminal leaves an icon-sized canvas out, so there
@@ -683,7 +676,6 @@ function Glyphs() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Images, clipping, shadows, compositing, dashes, radial gradients.
 
 function Compositing() {
@@ -792,7 +784,6 @@ function Compositing() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Touch drawing: each move draws again from JS.
 
 /** "NSH" as strokes, each point a fraction of a letter's box. */

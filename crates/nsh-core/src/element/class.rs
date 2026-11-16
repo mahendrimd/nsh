@@ -30,8 +30,6 @@ use super::{
     module::ModuleParam,
 };
 
-// --- The class -----------------------------------------------------------------------
-
 /// A Rust type JS uses as a class. `#[class]` on the struct (its
 /// [`Trace`]) and on its `impl` block (this) implements it.
 pub trait Class: Trace + Sized + 'static {
@@ -189,8 +187,6 @@ impl fmt::Display for Thrown {
         f.write_str(self.message())
     }
 }
-
-// --- Instances ----------------------------------------------------------------
 
 /// An instance of class `C`: a handle of the value its JS object owns
 /// (cheap to clone). [`Instance::with`] / [`Instance::with_mut`] borrow
@@ -398,8 +394,6 @@ impl<C: Class> ClassInstance for InstanceCell<C> {
     }
 }
 
-// --- What crosses -----------------------------------------------------------------
-
 /// A parameter of a class's member or a function: a [`JsValue`] type, an
 /// instance ([`Instance`]; `&Other` / `&mut Other` borrow one for the
 /// call) or a [`super::Callback`], converted from JS in the JS call.
@@ -551,8 +545,6 @@ impl<C: Class> Ret for Option<Instance<C>> {
     }
 }
 
-// --- Specs ------------------------------------------------------------------------
-
 /// One member, for the JS face and the declarations.
 #[derive(Debug, Clone)]
 pub struct MemberSpec {
@@ -627,8 +619,6 @@ impl ClassSpec {
         }
     }
 }
-
-// --- What `#[class]` and `#[module]` call -----------------------------------------
 
 /// The generated code's helpers.
 #[doc(hidden)]

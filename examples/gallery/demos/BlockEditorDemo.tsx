@@ -70,8 +70,6 @@ Type \`/\` anywhere for the blocks, or hover a block and use the handle in the m
 Select some text for the toolbar: **bold**, *italic*, ~~strike~~ and \`code\` are a press away.
 `;
 
-// --- The blocks ------------------------------------------------------------
-
 /** A block the `/` menu and a handle's menu turn text into. */
 type Block = {
   id: string;
@@ -204,8 +202,6 @@ const slash = defineExtension({
   ],
 });
 
-// --- Positions ---------------------------------------------------------------
-
 type Resolved = { depth: number; start: number; end: number; parent: string };
 type Rect = { x: number; y: number; width: number; height: number };
 
@@ -326,8 +322,6 @@ function plainText(node: { text?: string | null; content?: unknown[] | null }): 
   if (node.text) return node.text;
   return (node.content ?? []).map((child) => plainText(child as { text?: string; content?: unknown[] })).join(" ");
 }
-
-// --- The parts ---------------------------------------------------------------
 
 /** What every control answers: a fill under the pointer, a deeper one while pressed, and a ring where the keyboard is. */
 const feedback = () => ({
@@ -601,8 +595,6 @@ function MenuRow(props: { icon: LucideIconName; label: string; tone?: string; on
     </Button>
   );
 }
-
-// --- The editor ----------------------------------------------------------------
 
 /** A block's handle, in the content box's points (it is in the editor's layer over the document, so it scrolls with its block): `x` is the margin it stands in, `y` the block's first line; `left` and `width` the block's own box. */
 type Handle = { start: number; x: number; y: number; left: number; width: number };

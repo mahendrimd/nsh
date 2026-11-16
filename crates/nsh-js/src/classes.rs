@@ -192,8 +192,6 @@ fn instance_of(cx: Ctx, v: Raw) -> Option<Rc<dyn ClassInstance>> {
     web::peek::<ClassObject, _>(cx, v, |o| o.instance.clone())
 }
 
-// --- Making the classes ----------------------------------------------------------------
-
 /// The constructor of class `def` (made on first use).
 pub(crate) fn constructor(cx: Ctx, def: &'static ClassDef) -> R<V> {
     Ok(built(cx, def)?.1)
@@ -373,8 +371,6 @@ fn make(cx: Ctx, def: &'static ClassDef) -> R<(V, V)> {
     }
     Ok((proto, ctor))
 }
-
-// --- Calls -------------------------------------------------------------------------
 
 /// The arguments of a native call.
 fn args<'a>(argc: c_int, argv: *mut Raw) -> js::Args<'a> {
@@ -569,8 +565,6 @@ pub(crate) fn panic_message(payload: Box<dyn std::any::Any + Send>) -> String {
         },
     }
 }
-
-// --- The host ------------------------------------------------------------------------
 
 /// A QuickJS value as the core's opaque [`JsRaw`].
 pub(crate) fn to_raw(v: Raw) -> JsRaw {
@@ -1316,8 +1310,6 @@ impl JsHost for CallHost<'_> {
         self.new_object(proto.raw(), instance)
     }
 }
-
-// --- Callbacks ----------------------------------------------------------------------
 
 /// The JS functions Rust's callbacks hold, by key: one reference each,
 /// freed when the callback goes or, with whatever Rust still holds, with

@@ -163,8 +163,6 @@ fn watch(surface: &Rc<Surface>, window: &gtk::Window) {
     crate::window::watch_main(surface, window);
 }
 
-// --- Commands ---------------------------------------------------------------------------
-
 /// A desktop command (on the root).
 pub(crate) fn command(surface: &Rc<Surface>, command: &DesktopCommand) {
     let c = &surface.chrome;
@@ -254,8 +252,6 @@ pub(crate) fn close(surface: &Surface) {
         glib::idle_add_local_once(move || window.close());
     }
 }
-
-// --- The hidden title bar ---------------------------------------------------------------
 
 fn apply_title_bar(surface: &Rc<Surface>, window: &gtk::Window) {
     let c = &surface.chrome;
@@ -505,8 +501,6 @@ pub(crate) fn begin_move(surface: &Surface, event: &gdk::Event) {
         toplevel.begin_move(&device, gdk::BUTTON_PRIMARY as i32, sx, sy, event.time());
     }
 }
-
-// --- Menus ------------------------------------------------------------------------------
 
 /// The roles Linux has no use for.
 fn unsupported(role: Option<MenuRole>) -> bool {

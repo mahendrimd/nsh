@@ -74,8 +74,6 @@ fn parts_array(cx: Ctx, parts: &[Part]) -> R<V> {
     js::new_array(cx, items)
 }
 
-// --- Arguments ------------------------------------------------------------
-
 /// The requested locales: `undefined`, a tag or a list of them.
 fn requested(cx: Ctx, locales: Raw) -> R<Vec<String>> {
     if js::is_undefined(locales) {
@@ -183,8 +181,6 @@ fn bool_option(cx: Ctx, o: &Option<V>, key: &str) -> R<Option<bool>> {
     let v = get(cx, o, key)?;
     Ok((!v.is_undefined()).then(|| js::to_bool(cx, v.raw())))
 }
-
-// --- NumberFormat -----------------------------------------------------------
 
 fn number_format(cx: Ctx, options: Raw) -> R<number::Format> {
     use number::{
@@ -564,8 +560,6 @@ native!(
         js::new_array(cx, items)
     }
 );
-
-// --- DateTimeFormat ---------------------------------------------------------
 
 /// Which fields a format without any gets (ECMA-402's `ToDateTimeOptions`).
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -1093,8 +1087,6 @@ native!(
         Ok(o)
     }
 );
-
-// --- The prototypes' toLocaleString -----------------------------------------
 
 native!(
     /// `Number.prototype.toLocaleString` and `BigInt.prototype.

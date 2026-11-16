@@ -789,8 +789,6 @@ pub fn focus(position: FocusPosition) -> BoxCommand {
     })
 }
 
-// --- Lists --------------------------------------------------------------------
-
 /// Whether `node` is a list for [`toggle_list`]: its type is in the group
 /// `list` (Tiptap's `isList`), or it holds items of `item_ty`.
 pub fn is_list_node(node: &Node, item_ty: &NodeType) -> bool {

@@ -310,8 +310,6 @@ final class ScrollBox extends FrameLayout implements Node {
         scroller.setPadding(insetLeft, insetTop, insetRight, insetBottom + keyboardPadding);
     }
 
-    // --- Paging and snapping ---------------------------------------------
-
     private boolean snaps() {
         return paging || snapInterval > 0 || snapOffsets.length > 0;
     }
@@ -717,8 +715,6 @@ final class ScrollBox extends FrameLayout implements Node {
         }
     }
 
-    // --- The host's handle (`NshScrollHandle`) ---------------------------
-
     int hostScrollX() {
         return scroller.getScrollX();
     }
@@ -797,8 +793,6 @@ final class ScrollBox extends FrameLayout implements Node {
         float d = mounter.density;
         mounter.event(id, Native.SCROLL_END, null, 0, scroller.getScrollX() / d, scroller.getScrollY() / d);
     }
-
-    // --- Zoom ------------------------------------------------------------
 
     /** `ScrollBehavior` zoom settings. */
     private boolean zooms, bouncesZoom = true, pinch = true, centerContent;
@@ -1236,8 +1230,6 @@ final class ScrollBox extends FrameLayout implements Node {
             return true;
         }
     }
-
-    // --- Pull to refresh -------------------------------------------------
 
     private boolean canPull() {
         return !horizontal && !zooms && (events & (1L << Native.REFRESH)) != 0 && scroller.getScrollY() == 0;

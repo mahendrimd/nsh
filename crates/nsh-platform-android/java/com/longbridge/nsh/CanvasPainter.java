@@ -130,8 +130,6 @@ final class CanvasPainter {
         return at + stops * 2;
     }
 
-    // --- Replay ---------------------------------------------------------------
-
     private static final class State {
         int fillKind, fillColor, fillAt; // kind 0 color, 1 slot, 2 gradient (at: its code offset)
         int strokeKind, strokeColor, strokeAt;
@@ -543,8 +541,6 @@ final class CanvasPainter {
         lineTo(p, m, (float) tx0, (float) ty0);
         arc(p, m, (float) ccx, (float) ccy, r, r, 0, (float) a0, (float) sweep);
     }
-
-    // --- Painting -------------------------------------------------------------
 
     private static int withAlpha(int color, float alpha) {
         int a = Math.round(((color >>> 24) & 0xff) * alpha);

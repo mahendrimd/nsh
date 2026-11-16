@@ -131,8 +131,6 @@ impl LinkOptions {
     }
 }
 
-// --- URI checks --------------------------------------------------------------
-
 /// Tiptap's (DOMPurify's) white space: control characters, spaces and the
 /// Unicode spaces.
 pub fn is_link_whitespace(c: char) -> bool {
@@ -186,8 +184,6 @@ pub fn should_auto_link(url: &str) -> bool {
         .unwrap_or_default();
     !IPV4.is_match(hostname) && hostname.contains('.')
 }
-
-// --- Finding links -----------------------------------------------------------
 
 /// What kind of link [`find_links`] found.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -516,8 +512,6 @@ pub fn word_link(word: &str, default_protocol: &str, protocols: &[String]) -> Op
     let (open, close) = (&word[..link.start], &word[link.end..]);
     (matches!((open, close), ("(", ")") | ("[", "]"))).then(|| link.clone())
 }
-
-// --- The plugins -------------------------------------------------------------
 
 // The textblocks in `from..to` of `doc`, with their positions.
 fn textblocks_in(doc: &Node, from: usize, to: usize) -> Vec<(Node, usize)> {
@@ -925,8 +919,6 @@ pub fn link(options: LinkOptions) -> Vec<Plugin> {
     }
     plugins
 }
-
-// --- Commands ----------------------------------------------------------------
 
 /// Tiptap's `setLink`: links the selection with `attrs` (`href`, `target`,
 /// `rel`, `class`, `title`), refused for a URI the state's link options

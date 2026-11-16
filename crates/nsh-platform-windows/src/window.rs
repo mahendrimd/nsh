@@ -583,8 +583,6 @@ pub(crate) fn show(hwnd: HWND) {
     }
 }
 
-// --- Running in the background ------------------------------------------------------------
-
 thread_local! {
     /// The standalone app runs in the background ([`run_in_background`]).
     static BACKGROUND: Cell<bool> = const { Cell::new(false) };

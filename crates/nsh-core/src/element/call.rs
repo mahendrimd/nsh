@@ -235,8 +235,6 @@ impl fmt::Debug for JsEvent {
     }
 }
 
-// --- Posts ----------------------------------------------------------------------
-
 /// The place in [`Posts`] of a call posted during a synchronous call from
 /// JS, which [`RustCall::Post`] carries: dropping it lets the call run
 /// there, whichever path drops it (the op applied, or dropped unapplied).

@@ -359,8 +359,6 @@ impl<'p> Reader<'p> {
         }
     }
 
-    // --- Blocks ---------------------------------------------------------
-
     /// The children of `node` read in block context, all but `skip`.
     fn blocks_of(&mut self, node: &Handle, depth: usize, skip: Option<&Handle>) -> Vec<Block> {
         let mut flow = Flow::default();
@@ -652,8 +650,6 @@ impl<'p> Reader<'p> {
         (cells, align)
     }
 
-    // --- Inline content ---------------------------------------------------
-
     /// The content of `node` read in inline context, finished.
     fn inline_content(&mut self, node: &Handle, depth: usize) -> Vec<Inline> {
         let mut out = Vec::new();
@@ -823,8 +819,6 @@ impl<'p> Reader<'p> {
         apply_patterns(&self.parser.extensions, inlines)
     }
 
-    // --- Extensions -------------------------------------------------------
-
     /// The index of the `tag` extension of elements `name`.
     fn extension(&self, name: &str) -> Option<usize> {
         self.parser.extensions.iter().position(|ext| {
@@ -843,8 +837,6 @@ impl<'p> Reader<'p> {
         custom
     }
 }
-
-// --- Whitespace -------------------------------------------------------------
 
 /// Where collapsing whitespace is.
 struct Whitespace {
@@ -1009,8 +1001,6 @@ fn collapsed(text: &str) -> String {
     }
     out
 }
-
-// --- The tree ---------------------------------------------------------------
 
 /// The children of `node` (cloned handles: reading never holds the
 /// tree's borrow).

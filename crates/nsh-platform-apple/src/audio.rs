@@ -177,8 +177,6 @@ fn failed(error: AudioError, message: &str) -> AudioEvent {
     }
 }
 
-// --- Sounds ------------------------------------------------------------------
-
 /// The file extension `hint` (a file name, a URL or a `data:` URI) names,
 /// which AudioToolbox goes by for formats without a header.
 fn extension(hint: &str) -> &'static str {
@@ -511,8 +509,6 @@ fn session() {
         });
     }
 }
-
-// --- Players -----------------------------------------------------------------
 
 /// CoreMedia's `CMTime`.
 #[repr(C)]

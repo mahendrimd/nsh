@@ -619,8 +619,6 @@ pub(crate) fn pointer(
     }
 }
 
-// --- Autoscroll ---------------------------------------------------------------------
-
 /// The nearest scroll view around `area`.
 fn scroll_view_of(area: &NshView) -> Option<NshView> {
     let mut at = area.parent_view();

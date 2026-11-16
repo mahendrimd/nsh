@@ -250,8 +250,6 @@ final class StackBox extends FrameLayout implements Node {
         }
     }
 
-    // --- Back -----------------------------------------------------------------
-
     /** Whether the back button pops a screen of this stack. */
     boolean canPop() {
         ScreenBox top = top();
@@ -362,8 +360,6 @@ final class StackBox extends FrameLayout implements Node {
         }
         mounter.event(upper.id, Native.DISMISS);
     }
-
-    // --- Screens --------------------------------------------------------------
 
     /** One screen: the core's root view plus a toolbar for its header. */
     @SuppressLint("ViewConstructor")

@@ -175,8 +175,6 @@ pub(crate) fn chunk_size(cx: Ctx, size: &V, chunk: Raw) -> R<f64> {
     js::to_number(cx, n.raw())
 }
 
-// --- Queuing strategies ---------------------------------------------------
-
 struct Strategy {
     high_water_mark: f64,
 }
@@ -241,8 +239,6 @@ native!(
         super::cached_function(cx, 1, c"size", count_size)
     }
 );
-
-// --- Native streams -------------------------------------------------------
 
 /// A byte stream of `bytes` (`Blob.stream()`, bodies known up front).
 pub(crate) fn bytes_stream(cx: Ctx, bytes: Vec<u8>) -> R<V> {

@@ -309,8 +309,6 @@ native!(
     }
 );
 
-// --- EventTarget ----------------------------------------------------------
-
 native!(
     fn target_constructor(cx, this, args) {
         instance(cx, this, Class::EventTarget, Target::default())
@@ -508,8 +506,6 @@ pub(crate) fn trusted(cx: Ctx, kind: &str) -> R<V> {
     data.trusted = true;
     instance(cx, js::UNDEFINED, Class::Event, data)
 }
-
-// --- AbortSignal ----------------------------------------------------------
 
 /// An abort signal.
 #[derive(Default)]
@@ -781,8 +777,6 @@ fn prune(cx: Ctx, s: Raw) -> R<()> {
     signal(cx, s)?.dependents.extend(alive);
     Ok(())
 }
-
-// --- AbortController ------------------------------------------------------
 
 struct Controller {
     signal: V,

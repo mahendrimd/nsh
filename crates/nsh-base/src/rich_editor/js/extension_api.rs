@@ -48,8 +48,6 @@ fn report(diagnostics: &Diagnostics, error: String) {
     }
 }
 
-// --- What `defineExtension` and `extend` take ------------------------------------
-
 /// An extension's definition (Tiptap's `Extension.create` / `Node.create`
 /// / `Mark.create` config), or what `extend` replaces. TS:
 /// `RichExtensionConfig`.
@@ -186,8 +184,6 @@ impl Arg for RichExtensionConfig {
         out.push(<super::node_views::RichNodeViewProps as nsh_core::element::Class>::DEF);
     }
 }
-
-// --- RichExtension -----------------------------------------------------------------
 
 /// An editor extension (Tiptap's): a built-in one (`StarterKit`, `Bold`,
 /// ...), one an app's crate registered (`richExtension(name)`) or the
@@ -571,8 +567,6 @@ impl RichExtension {
     }
 }
 
-// --- The entries of `extensions` ---------------------------------------------------
-
 /// One entry of an editor's `extensions`: a `RichExtension`, or a built-in
 /// extension's class (`StarterKit`), which is that extension with its
 /// defaults. TS: `RichExtension | RichExtensionClass`.
@@ -720,8 +714,6 @@ pub(crate) fn named(name: &str, options: Option<JsonValue>) -> Result<RichExtens
     Ok(RichExtension::of(base).configure(options))
 }
 
-// --- The built-in extensions' classes -------------------------------------------------
-
 macro_rules! extension_classes {
     ($($class:ident => $name:literal, $doc:literal;)*) => {
         /// The built-in extension a class named `class` stands for.
@@ -797,8 +789,6 @@ extension_classes! {
     RichTableHeader => "tableHeader", "Table header cells (`tableHeader`, Tiptap's `TableHeader`), with `colspan`, `rowspan` and `colwidth`.";
     RichTableCell => "tableCell", "Table cells (`tableCell`, Tiptap's `TableCell`), with `colspan`, `rowspan` and `colwidth`.";
 }
-
-// --- The functions -------------------------------------------------------------------
 
 /// The rich text editor's extension functions.
 #[module]

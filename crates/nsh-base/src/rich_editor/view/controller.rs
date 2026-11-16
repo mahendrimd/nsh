@@ -53,7 +53,7 @@ const SINK_LIMIT: usize = 256;
 const DIRECT_SLACK: f32 = 6.0;
 /// How many half-line steps a caret moving up or down probes past a gap
 /// between blocks before it takes the document's edge.
-const GAP_PROBES: usize = 64;
+const GAP_PROBES: u16 = 64;
 
 /// A rendered block: its id (kept while the block is the same block across
 /// changes), its node and where it starts.
@@ -1128,7 +1128,6 @@ impl Rv {
     }
 
     /// The position a line (or a page) up or down, at the goal x.
-    #[allow(clippy::cast_precision_loss)]
     fn vertical(
         &self,
         head: usize,
@@ -1151,7 +1150,7 @@ impl Rv {
         let mut hit = None;
         let mut moved = false;
         for i in 0..GAP_PROBES {
-            let reach = distance + step * i as f32;
+            let reach = distance + step * f32::from(i);
             let y = if m.dir < 0 {
                 caret.origin.y - reach - px(1.0)
             } else {

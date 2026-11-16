@@ -509,8 +509,6 @@ impl Drop for Editor {
     }
 }
 
-// --- The host's vtable ---------------------------------------------------------
-
 type This = *mut c_void;
 
 #[repr(C)]

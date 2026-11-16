@@ -101,8 +101,6 @@ fn present(window: &gtk::Window) {
     window.present();
 }
 
-// --- Running in the background ----------------------------------------------------------
-
 thread_local! {
     /// The app runs in the background ([`run_in_background`]).
     static BACKGROUND: Cell<bool> = const { Cell::new(false) };
@@ -392,8 +390,6 @@ fn close_decision(a: &WindowAttributes) -> Decision {
     }
 }
 
-// --- Lookups ----------------------------------------------------------------------------
-
 /// Whether dialog root `id` is shown in a window of its own.
 pub(crate) fn is_window(surface: &Surface, id: NodeId) -> bool {
     surface.windows.borrow().contains_key(&id)
@@ -459,8 +455,6 @@ pub(crate) fn allowed(surface: &Surface, window: &gtk::Window) -> Allowed {
 fn pixels(v: f32) -> i32 {
     (v.round() as i32).max(1)
 }
-
-// --- Commands ---------------------------------------------------------------------------
 
 /// A desktop command addressed to dialog root `id`.
 pub(crate) fn command(
@@ -834,8 +828,6 @@ fn hide(surface: &Surface, id: NodeId) {
     };
     window.set_visible(false);
 }
-
-// --- Attributes -------------------------------------------------------------------------
 
 /// The attributes of window `id` that changed.
 fn set_attributes(surface: &Rc<Surface>, id: NodeId, diff: &WindowAttributes) {
@@ -1211,8 +1203,6 @@ fn pass_pointer(surface: &Surface, id: NodeId) {
     }
 }
 
-// --- Requests ---------------------------------------------------------------------------
-
 /// A request to window `id` of the app's own.
 fn request(surface: &Rc<Surface>, id: NodeId, request: &WindowRequest) {
     let Some((window, content)) = surface
@@ -1378,8 +1368,6 @@ fn set_placement(
     set_mode(window, placement.mode);
 }
 
-// --- Policies ---------------------------------------------------------------------------
-
 /// The user asked to close window `id`.
 fn close_press(surface: &Surface, id: NodeId, reason: CloseReason) {
     let Some(decision) = surface
@@ -1447,8 +1435,6 @@ fn active_changed(surface: &Surface, id: NodeId, active: bool) {
 fn report(surface: &Surface, id: NodeId, event: WindowEvent) {
     surface.event(id, EventKind::Window, EventPayload::Window(Box::new(event)));
 }
-
-// --- State ------------------------------------------------------------------------------
 
 /// The mode of a window in full screen or maximized.
 fn mode_of(fullscreen: bool, maximized: bool) -> WindowMode {
@@ -1734,8 +1720,6 @@ pub(crate) fn main_resized(surface: &Surface) {
     main_state_changed(surface);
 }
 
-// --- The main window --------------------------------------------------------------------
-
 /// The main window's attributes that changed.
 pub(crate) fn main_attributes(surface: &Rc<Surface>, diff: &WindowAttributes) {
     let full = {
@@ -1857,8 +1841,6 @@ pub(crate) fn launch_main(
     }
 }
 
-// --- Title bar views --------------------------------------------------------------------
-
 /// A view marked `windowControl` was pressed and released in `window`:
 /// does what the system's button does.
 pub(crate) fn control(surface: &Surface, window: &gtk::Window, control: WindowControl) {
@@ -1913,8 +1895,6 @@ pub(crate) fn begin_resize(
         event.time(),
     );
 }
-
-// --- The test agent (`nsh test --target linux`) ------------------------------------------
 
 /// The root view of window `id` (the surface's root for the main window).
 pub(crate) fn root_view(surface: &Surface, id: NodeId) -> Option<NshView> {
@@ -2072,8 +2052,6 @@ pub(crate) fn current_state(surface: &Surface, id: NodeId) -> Option<WindowState
     }))
 }
 
-// --- Removal ----------------------------------------------------------------------------
-
 /// Dialog root `view` was removed: its window goes, and the shown windows
 /// it owns close. Whether it had one.
 pub(crate) fn removed(surface: &Rc<Surface>, view: &NshView) -> bool {
@@ -2125,8 +2103,6 @@ pub(crate) fn clear(surface: &Surface) {
         ..MainWindow::default()
     };
 }
-
-// --- Displays ---------------------------------------------------------------------------
 
 /// The id of `monitor`: the same in the app's next launch while it stays
 /// plugged in the same connector.
@@ -2195,8 +2171,6 @@ pub(crate) fn watch_displays(surface: &Rc<Surface>) {
         }
     });
 }
-
-// --- The launcher entry -----------------------------------------------------------------
 
 /// What the app's launcher entry shows: the progress last set (of any
 /// window) and whether it asks for attention.

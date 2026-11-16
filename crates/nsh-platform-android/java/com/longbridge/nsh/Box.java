@@ -191,8 +191,6 @@ class Box extends ViewGroup implements Node, NshView.ShaderFrames {
         }
     }
 
-    // --- Shaders -----------------------------------------------------------------
-
     /**
      * A shader draws (or no longer does): its `role`, how far it reaches
      * beyond the box (`overflow`, points) and the pictures it reads
@@ -559,8 +557,6 @@ class Box extends ViewGroup implements Node, NshView.ShaderFrames {
         }
     }
 
-    // --- Touch routing: pointerEvents and hitSlop -----------------------------
-
     @Override
     public boolean dispatchTouchEvent(MotionEvent e) {
         if (pointerEvents == 1) return false;
@@ -717,8 +713,6 @@ class Box extends ViewGroup implements Node, NshView.ShaderFrames {
         float left = c.getLeft() + c.getTranslationX(), top = c.getTop() + c.getTranslationY();
         return x >= left - l && x < left + c.getWidth() + r && y >= top - t && y < top + c.getHeight() + b;
     }
-
-    // --- Gestures ----------------------------------------------------------
 
     private float downRawX, downRawY;
     /** Where the press went down (for the ripple). */

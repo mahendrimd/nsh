@@ -1249,8 +1249,6 @@ pub(crate) fn fit(w: f32, h: f32, radii: [f32; 4]) -> [f32; 4] {
     r.map(|r| r * scale)
 }
 
-// --- SVG path data (`new Path2D("M0 0 L10 10")`) ----------------------------
-
 /// SVG path data as a path to fill, stroke or clip (TS: `new
 /// Path2D(d)`), parsed by [`parse_svg_path`].
 pub fn svg_path(d: &str) -> Path {

@@ -282,8 +282,6 @@ struct Wheel {
     held: bool,
 }
 
-// --- The views' hooks ---------------------------------------------------------------
-
 /// The app stopped: forgets the pointer, hovered views and gestures.
 pub(crate) fn reset(surface: &Surface) {
     crate::file_drop::reset(surface);
@@ -525,8 +523,6 @@ pub(crate) fn command(surface: &Rc<Surface>, _id: NodeId, command: &Command) {
         _ => {}
     }
 }
-
-// --- Cursors ------------------------------------------------------------------------
 
 /// The cursor a view asks for, `None` to inherit its parent's.
 fn cursor_of(cursor: Cursor) -> Option<Cursor> {
@@ -824,8 +820,6 @@ pub(crate) fn event_root(surface: &Surface) -> NshView {
         .clone()
         .unwrap_or_else(|| surface.root.clone())
 }
-
-// --- AppKit events ------------------------------------------------------------------
 
 /// A mouse, wheel or trackpad event over the root view.
 pub(crate) fn event(surface: &Rc<Surface>, event: &NSEvent) {
@@ -1473,8 +1467,6 @@ fn input_point(surface: &Surface) -> (f32, f32) {
     })
 }
 
-// --- Hit testing --------------------------------------------------------------------
-
 /// What is under a point.
 struct Hit {
     /// The innermost view.
@@ -1744,8 +1736,6 @@ fn gesture_values(surface: &Surface, view: &NshView, id: NodeId) -> GestureValue
         .map(|(_, values)| *values)
         .unwrap_or_default()
 }
-
-// --- The pointer --------------------------------------------------------------------
 
 fn take(surface: &Surface) -> Option<Pointer> {
     surface.input.pointer.borrow_mut().take()
@@ -2364,8 +2354,6 @@ fn release_pressed(surface: &Surface, p: &mut Pointer) {
     }
 }
 
-// --- Presses ------------------------------------------------------------------------
-
 /// The press a pointer down at `(x, y)` on `target` starts: the pressable
 /// text span under it, else the innermost enabled view listening to
 /// presses.
@@ -2465,8 +2453,6 @@ fn released_inside(surface: &Surface, view: &NshView, x: f32, y: f32) -> bool {
     )
 }
 
-// --- Pans ---------------------------------------------------------------------------
-
 fn pan_payload(surface: &Surface, id: NodeId, t: (f32, f32), v: (f32, f32)) -> EventPayload {
     let (value_x, value_y) = surface.anim.borrow().pan_values(id);
     EventPayload::Pan {
@@ -2513,8 +2499,6 @@ fn pan_end(surface: &Rc<Surface>, view: &NshView, p: &Pointer, write: bool) {
         surface.event(id, EventKind::PanEnd, payload);
     }
 }
-
-// --- Pinch and rotation -------------------------------------------------------------
 
 fn transform_payload(key: &'static str, amount: f32) -> EventPayload {
     EventPayload::Map(vec![
@@ -2768,8 +2752,6 @@ fn wheel_zoom(surface: &Rc<Surface>, x: f32, y: f32, dy: f32) -> bool {
     true
 }
 
-// --- Hover and the mouse's events -------------------------------------------------
-
 /// What the mouse's events say besides where it is.
 #[derive(Clone, Copy)]
 struct Mouse {
@@ -2992,8 +2974,6 @@ fn mouse_event(surface: &Surface, view: &NshView, kind: EventKind, x: f32, y: f3
     );
     surface.event(id, kind, EventPayload::Mouse(event));
 }
-
-// --- Wheel and trackpad scrolling ---------------------------------------------------
 
 /// The innermost scroll view at `(x, y)` that can move by `(dx, dy)`
 /// (nested views fall through to outer ones at their edges). Scroll views

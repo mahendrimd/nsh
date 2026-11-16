@@ -1155,8 +1155,6 @@ unsafe extern "C" fn separated_run(
     }
 }
 
-// --- Viewability ------------------------------------------------------------------
-
 unsafe extern "C" fn on_viewable(
     cx: *mut JsContext,
     _this: JsValue,

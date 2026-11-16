@@ -869,8 +869,6 @@ pub(crate) fn reexport(cx: *mut JsContext, name: &str) -> JsValue {
     }
 }
 
-// --- nsh/device ---------------------------------------------------------------------
-
 /// The OS version as a string: `"17.5"` (iOS, desktops), the API level on
 /// Android (`"35"`), `"0.0"` on the web.
 fn os_version(env: &Environment) -> String {
@@ -1179,8 +1177,6 @@ export interface PlatformInfo {
   select<T>(spec: PlatformSelectSpec<T>): T | undefined;
 }
 "#;
-
-// --- nsh/accessibility --------------------------------------------------------------
 
 /// The exports of `nsh/accessibility` (with the runtime registry's).
 pub(crate) const ACCESSIBILITY_EXPORTS: &[Item] = &[

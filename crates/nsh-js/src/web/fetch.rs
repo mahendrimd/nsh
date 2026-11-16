@@ -35,8 +35,6 @@ use crate::net::{FetchEvent, FetchOp, HttpBody, HttpHead, HttpRequest, RequestId
 /// Response bytes waiting unread before the request is paused.
 const QUEUE_LIMIT: f64 = (1 << 20) as f64;
 
-// --- Headers --------------------------------------------------------------
-
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Guard {
     None,
@@ -332,8 +330,6 @@ native!(
     }
 );
 
-// --- Bodies ---------------------------------------------------------------
-
 /// A body: bytes known up front (until something asks for its stream),
 /// or a stream.
 #[derive(Default)]
@@ -624,8 +620,6 @@ fn clone_body(cx: Ctx, owner: Raw) -> R<Body> {
         used: false,
     })
 }
-
-// --- Request --------------------------------------------------------------
 
 pub(crate) struct RequestData {
     method: String,
@@ -1033,8 +1027,6 @@ native!(
     }
 );
 
-// --- Response -------------------------------------------------------------
-
 pub(crate) struct ResponseData {
     kind: &'static str,
     url: String,
@@ -1279,8 +1271,6 @@ native!(
         )
     }
 );
-
-// --- fetch ----------------------------------------------------------------
 
 /// A request in flight (per context, by id).
 pub(crate) struct Inflight {

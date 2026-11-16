@@ -179,8 +179,6 @@ fn new_stream(cx: Ctx, new_target: Raw) -> R<V> {
     )
 }
 
-// --- Stream operations ----------------------------------------------------
-
 /// WritableStreamAbort.
 pub(crate) fn abort_stream(cx: Ctx, s: Raw, reason: Raw) -> R<V> {
     let (state, signal_controller) = {
@@ -421,8 +419,6 @@ fn update_backpressure(cx: Ctx, s: Raw, backpressure: bool) -> R<()> {
     stream(cx, s)?.backpressure = backpressure;
     Ok(())
 }
-
-// --- Writer ---------------------------------------------------------------
 
 fn new_writer(cx: Ctx, new_target: Raw, s: Raw) -> R<V> {
     if !is_stream(cx, s) {
@@ -666,8 +662,6 @@ native!(
     }
 );
 
-// --- Controller -----------------------------------------------------------
-
 fn clear_algorithms(cx: Ctx, c: Raw) -> R<()> {
     let old = {
         let mut ct = controller(cx, c)?;
@@ -904,8 +898,6 @@ native!(
         Ok(V::undefined())
     }
 );
-
-// --- WritableStream -------------------------------------------------------
 
 native!(
     fn stream_constructor(cx, this, args) {

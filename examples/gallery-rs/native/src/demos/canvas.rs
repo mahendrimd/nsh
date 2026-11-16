@@ -191,7 +191,6 @@ fn legends(items: impl IntoIterator<Item = (AdaptiveColor, &'static str)>) -> Vi
     )
 }
 
-// ---------------------------------------------------------------------------
 // A dial: a tick ring, a hatched red zone, a gradient sweep and a needle, all
 // bound to one animated value. Springing it moves the needle on the UI thread.
 
@@ -386,7 +385,6 @@ fn grouped(n: u32) -> String {
     out
 }
 
-// ---------------------------------------------------------------------------
 // An area chart: gradient fill, a line, a dashed average, a hatched window,
 // labels measured with measure_text. New data sweeps in natively.
 
@@ -557,7 +555,6 @@ fn AreaChart() -> impl IntoElement {
         ]))
 }
 
-// ---------------------------------------------------------------------------
 // A ridgeline: one smooth curve per day, overlapping, each a low-alpha fill.
 
 const DAYS: [&str; 7] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -690,7 +687,6 @@ fn Ridgeline() -> impl IntoElement {
         }))
 }
 
-// ---------------------------------------------------------------------------
 // A dot matrix: uptime per hour block, a pulse on the newest dot (native
 // loop).
 
@@ -787,7 +783,6 @@ fn DotMatrix() -> impl IntoElement {
         )
 }
 
-// ---------------------------------------------------------------------------
 // A dumbbell plot: before → after per row, the after dots travel natively
 // (one value, staggered through each row's input range).
 
@@ -893,7 +888,6 @@ fn Dumbbell() -> impl IntoElement {
         ]))
 }
 
-// ---------------------------------------------------------------------------
 // A clock: transforms, save / restore, a second hand rotating natively.
 
 /// The clock's face, its second hand turned by `seconds`.
@@ -982,7 +976,6 @@ fn Clock() -> impl IntoElement {
         )
 }
 
-// ---------------------------------------------------------------------------
 // Path2D: SVG path data, filled or stroked.
 
 /// The glyphs: name, SVG path data, color, stroked.
@@ -1047,7 +1040,6 @@ fn Glyphs() -> impl IntoElement {
         .child(view().flex_row().justify_between().children(glyphs))
 }
 
-// ---------------------------------------------------------------------------
 // Images, clipping, shadows, compositing, dashes, radial gradients.
 
 /// The compositing samples.
@@ -1188,7 +1180,6 @@ fn Compositing() -> impl IntoElement {
         )
 }
 
-// ---------------------------------------------------------------------------
 // Touch drawing: each move draws again. The canvas claims the touches and
 // keeps them: the page around it does not scroll while drawing.
 

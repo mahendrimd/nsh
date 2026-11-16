@@ -83,8 +83,6 @@ const DEFAULT_SIZE: NSSize = NSSize::new(480.0, 360.0);
 /// parent's top left corner.
 const CASCADE: f64 = 24.0;
 
-// --- Native classes -----------------------------------------------------------------------
-
 /// What NSH's window classes keep beside AppKit's state.
 #[derive(Debug)]
 pub(crate) struct WindowIvars {
@@ -334,8 +332,6 @@ fn is_panel(kind: WindowKind) -> bool {
         WindowKind::Panel | WindowKind::Popup | WindowKind::Overlay
     )
 }
-
-// --- What a window holds ------------------------------------------------------------------
 
 /// What NSH keeps of a window beside AppKit: the attributes AppKit has no
 /// place for (the policies, ...) and the views it added.
@@ -776,8 +772,6 @@ fn event_window(surface: &Surface) -> NodeId {
         root.id()
     }
 }
-
-// --- Commands -----------------------------------------------------------------------------
 
 /// A window command addressed to root node `id` (the main window's is the
 /// root): opening a window, its attributes or a request.
@@ -1369,8 +1363,6 @@ fn close_request(surface: &Rc<Surface>, id: NodeId, window: &NSWindow) {
     dismiss(surface, id, WindowCloseCause::ClosePress);
 }
 
-// --- Opening ------------------------------------------------------------------------------
-
 /// Shows dialog root `view` in a new window.
 fn open_window(surface: &Rc<Surface>, view: &NshView, open: &OpenWindow) {
     let id = view.id();
@@ -1711,8 +1703,6 @@ pub(crate) fn main_shown(surface: &Surface) {
     }
 }
 
-// --- Reports ------------------------------------------------------------------------------
-
 /// Reads window `id`'s state again and tells the app (the main window's
 /// goes into the environment).
 fn report(surface: &Surface, id: NodeId) {
@@ -1836,8 +1826,6 @@ pub(crate) fn screens_changed(surface: &Surface) {
     }
 }
 
-// --- The key window in the background -----------------------------------------------------
-
 thread_local! {
     /// The window that has the keyboard while the app runs in the
     /// background (`AppOptions::background`, `nsh test`'s): AppKit makes
@@ -1912,8 +1900,6 @@ fn lost_key(surface: &Surface, window: &NSWindow) {
         _ => {}
     }
 }
-
-// --- Closing ------------------------------------------------------------------------------
 
 /// How the user asked to close a window, from the event being handled.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -2175,8 +2161,6 @@ fn close(w: AppWindow) {
     drop(w.container);
 }
 
-// --- Modal dialogs ------------------------------------------------------------------------
-
 /// Whether window `id` is under a modal dialog of the app's own that
 /// shows.
 fn blocked_window(surface: &Surface, id: NodeId) -> bool {
@@ -2230,8 +2214,6 @@ fn bring_modal(surface: &Surface, id: NodeId) {
         became_key(surface, &dialog);
     }
 }
-
-// --- The app's look -----------------------------------------------------------------------
 
 /// The root views of the surface's windows of the app's own.
 pub(crate) fn roots(surface: &Surface) -> Vec<NshView> {
@@ -2310,8 +2292,6 @@ fn ns_size(size: Size<Points>) -> NSSize {
     )
 }
 
-// --- View props ---------------------------------------------------------------------------
-
 /// A `windowControl` view was pressed and released over it: it acts as
 /// the system's button of its window.
 pub(crate) fn control(surface: &Rc<Surface>, control: WindowControl, event: &NSEvent) {
@@ -2355,8 +2335,6 @@ pub(crate) fn control_window(
         }
     }
 }
-
-// --- Delegate -----------------------------------------------------------------------------
 
 define_class!(
     /// The delegate of a window of the app's own: the user's close press,
@@ -2406,8 +2384,6 @@ define_class!(
         }
     }
 );
-
-// --- The Dock tile's progress -------------------------------------------------------------
 
 /// The Dock tile shows the progress of the window that set one last: the
 /// Dock has one tile per app, not one per window.

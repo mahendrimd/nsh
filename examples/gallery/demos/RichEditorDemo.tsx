@@ -59,8 +59,6 @@ const editor = createRichEditor({ extensions: [StarterKit] });
 \`\`\`
 `;
 
-// --- The toolbar ----------------------------------------------------------
-
 type Block = "paragraph" | "h1" | "h2" | "h3" | "code";
 type Mark = "bold" | "italic" | "strike" | "code" | "link";
 type Wrap = "bullet" | "ordered" | "task" | "quote";

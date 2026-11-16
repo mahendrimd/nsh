@@ -590,8 +590,6 @@ pub(crate) fn dispatch(cx: *mut JsContext, touch: &TouchEvent) -> Result<(), JsV
     result
 }
 
-// --- PanResponder -----------------------------------------------------------------
-
 /// The pan handlers, by magic.
 const PAN_HANDLERS: [&CStr; 12] = [
     c"onStartShouldSetResponderCapture",

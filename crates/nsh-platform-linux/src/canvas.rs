@@ -570,8 +570,6 @@ fn image_surface(texture: &gtk::gdk::Texture) -> Result<cairo::ImageSurface, Str
     Ok(image)
 }
 
-// --- Text ----------------------------------------------------------------
-
 /// Pango layouts of a canvas' text, by text and font.
 #[derive(Default)]
 struct TextCache {
@@ -647,8 +645,6 @@ fn new_context() -> pango::Context {
     context.set_round_glyph_positions(false);
     context
 }
-
-// --- Replay --------------------------------------------------------------
 
 /// Canvas state Cairo does not keep (or keeps differently).
 #[derive(Clone)]
@@ -1539,8 +1535,6 @@ fn operator(c: Composite) -> cairo::Operator {
     }
 }
 
-// --- Conic gradients ------------------------------------------------------
-
 /// Wedges per turn of a conic gradient (plus one per stop).
 const CONIC_WEDGES: usize = 64;
 
@@ -1630,8 +1624,6 @@ fn conic(g: &CanvasGradient, angle: f64, x: f64, y: f64, radius: f64, alpha: f64
     }
     mesh
 }
-
-// --- Shadow blur ----------------------------------------------------------
 
 /// Approximates a Gaussian blur of standard deviation `sigma` (pixels) on
 /// an 8-bit alpha image with three box blurs per axis.

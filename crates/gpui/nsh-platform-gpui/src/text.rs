@@ -77,8 +77,6 @@ const EPSILON: f32 = 0.01;
 /// only a window does.
 const CACHE_LINES: u32 = 4096;
 
-// --- Fonts ------------------------------------------------------------------------------
-
 /// The family of the UI font: the one [`ui_family_for`] resolved (a
 /// surface does when it starts), else GPUI's name for the system's.
 pub(crate) fn ui_family() -> Arc<str> {
@@ -343,8 +341,6 @@ struct Fonts {
     symbols: Vec<SharedString>,
     faces: FxHashMap<FaceKey, Rc<Face>>,
 }
-
-// --- The engine ---------------------------------------------------------------------------
 
 /// The text engine of one surface (engine thread).
 pub(crate) struct GpuiTextEngine {
@@ -731,8 +727,6 @@ fn span_at(spans: &[TextSpan], index: u32) -> usize {
         .partition_point(|s| s.end <= index)
         .min(spans.len().saturating_sub(1))
 }
-
-// --- Prepared text ----------------------------------------------------------------------
 
 /// A glyph of a cluster, relative to the cluster's left edge and the
 /// baseline.
@@ -1594,8 +1588,6 @@ impl TextEngine for GpuiTextEngine {
     }
 }
 
-// --- Final layout -------------------------------------------------------------------------
-
 /// What a line of a final layout shows, in text order.
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Item {
@@ -2190,8 +2182,6 @@ impl GpuiLayout {
     }
 }
 
-// --- Drawing --------------------------------------------------------------------------------
-
 /// What a text view draws.
 pub(crate) struct DrawnText {
     /// What it says (spans, colors).
@@ -2632,8 +2622,6 @@ pub(crate) fn caret_at(state: &ViewState, x: f32, y: f32) -> Option<u32> {
             .offset,
     )
 }
-
-// --- Selection ----------------------------------------------------------------------
 
 /// How far (points) the mouse moves on selectable text before a drag
 /// selects: past input's press slop where the press would fire (a link, an

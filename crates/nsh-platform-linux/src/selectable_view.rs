@@ -251,8 +251,6 @@ fn view_of(surface: &Surface, id: NodeId) -> Option<NshView> {
         .and_then(|a| a.view.upgrade())
 }
 
-// --- Mounting -----------------------------------------------------------------------
-
 /// `view`'s props changed: it became a selectable view or stopped being one.
 pub(crate) fn props_changed(surface: &Rc<Surface>, view: &NshView) {
     let on = view.state().props.selectable_view;
@@ -418,8 +416,6 @@ impl Area {
         view.set_focusable(false);
     }
 }
-
-// --- Gestures -----------------------------------------------------------------------
 
 /// A pointer went down on `hit` (a hosted widget when `native`): clears a
 /// selection anywhere else, and returns the area a mouse press there
@@ -588,8 +584,6 @@ pub(crate) fn released(surface: &Surface) {
     }
 }
 
-// --- Autoscroll ---------------------------------------------------------------------
-
 /// How often a drag past a scroll view's edge scrolls it (ms).
 const AUTOSCROLL_INTERVAL: u64 = 16;
 
@@ -664,8 +658,6 @@ fn autoscroll(surface: &Rc<Surface>) {
         None => timer.remove(),
     }
 }
-
-// --- Keys and copying ---------------------------------------------------------------
 
 /// A key pressed while focus is in the area: Ctrl+A, Ctrl+C,
 /// Ctrl+Insert, Escape.
@@ -748,8 +740,6 @@ fn clear(surface: &Surface, id: NodeId) {
         apply(surface, id, &area, &Texts::default());
     }
 }
-
-// --- Drawing ------------------------------------------------------------------------
 
 /// Shows area `id`'s selection: each text's range, the keyboard focus
 /// while there is one.

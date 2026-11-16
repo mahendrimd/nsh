@@ -255,8 +255,6 @@ trace!(ByobRequest { controller, view });
 
 impl Object for ByobRequest {}
 
-// --- Access ---------------------------------------------------------------
-
 pub(crate) fn stream<'a>(cx: Ctx, v: Raw) -> R<RefMut<'a, Stream>> {
     data::<Stream>(cx, v, "ReadableStream")
 }
@@ -352,8 +350,6 @@ fn new_stream(cx: Ctx, new_target: Raw) -> R<V> {
         },
     )
 }
-
-// --- Stream operations ----------------------------------------------------
 
 /// ReadableStreamClose.
 fn close_stream(cx: Ctx, s: Raw) -> R<()> {
@@ -461,8 +457,6 @@ fn fulfill_request(cx: Ctx, s: Raw, chunk: Raw, done: bool) -> R<()> {
     }
     Ok(())
 }
-
-// --- Default controller ---------------------------------------------------
 
 fn dc_stream(cx: Ctx, c: Raw) -> R<V> {
     Ok(dc(cx, c)?.stream.clone_ref())
@@ -711,8 +705,6 @@ pub(crate) fn new_default_stream(
     let c = setup_default_controller(cx, s.raw(), start, pull, cancel, hwm, size)?;
     Ok((s, c))
 }
-
-// --- Byte controller ------------------------------------------------------
 
 fn bc_stream(cx: Ctx, c: Raw) -> R<V> {
     Ok(bc(cx, c)?.stream.clone_ref())
@@ -1497,8 +1489,6 @@ pub(crate) fn error_controller(cx: Ctx, c: Raw, e: Raw) -> R<()> {
     }
 }
 
-// --- Readers --------------------------------------------------------------
-
 fn pending_closed(cx: Ctx) -> R<Deferred> {
     Deferred::new(cx)
 }
@@ -1771,8 +1761,6 @@ native!(
     }
 );
 
-// --- Controllers' methods -------------------------------------------------
-
 native!(
     fn dc_desired_size_get(cx, this, args) {
         Ok(match dc_desired_size(cx, this)? {
@@ -1910,8 +1898,6 @@ native!(
         Ok(V::undefined())
     }
 );
-
-// --- ReadableStream -------------------------------------------------------
 
 native!(
     fn stream_constructor(cx, this, args) {
@@ -2109,8 +2095,6 @@ pub(crate) fn tee(cx: Ctx, s: Raw) -> R<(V, V)> {
     }
 }
 
-// --- Internal state objects -----------------------------------------------
-
 /// The state of a tee, a pipe or an async iterator, shared by closures.
 pub(crate) struct Internal<T: js::Trace + 'static>(pub(crate) T);
 
@@ -2140,8 +2124,6 @@ fn microtask(cx: Ctx, f: V) -> R<()> {
     js::call(cx, q.raw(), js::UNDEFINED, &[f.raw()])?;
     Ok(())
 }
-
-// --- Tee ------------------------------------------------------------------
 
 struct Tee {
     stream: V,
@@ -2682,8 +2664,6 @@ fn byte_tee_pull_byob(cx: Ctx, t: Raw, view: Raw, second: bool) -> R<()> {
     byob_reader_read(cx, reader.raw(), view, 1, request)
 }
 
-// --- pipeTo ---------------------------------------------------------------
-
 struct Pipe {
     source: V,
     dest: V,
@@ -3030,8 +3010,6 @@ fn pipe_finalize(cx: Ctx, p: Raw, error: Option<V>) -> R<()> {
     Ok(())
 }
 
-// --- Async iteration ------------------------------------------------------
-
 struct AsyncIter {
     reader: V,
     prevent_cancel: bool,
@@ -3192,8 +3170,6 @@ native!(
         Ok(V::dup(cx, this))
     }
 );
-
-// --- ReadableStream.from --------------------------------------------------
 
 struct FromIter {
     iterator: V,

@@ -656,8 +656,6 @@ fn replace_range(range: SuggestionRange, content: Fragment) -> BoxCommand {
     })
 }
 
-// --- Mentions ----------------------------------------------------------------
-
 fn null_attr() -> AttrSpec {
     AttrSpec {
         default: Some(Value::Null),

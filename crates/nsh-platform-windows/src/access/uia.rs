@@ -36,8 +36,6 @@ use windows::{
 use super::{Control, Exposed, Part, part, toggled};
 use crate::{geom::Mat4, surface::Surface, view::NshView};
 
-// --- VARIANTs --------------------------------------------------------------
-
 /// A VARIANT this module made; cleared when dropped (event values), or
 /// handed over to UIA with [`Var::into_raw`] (property values).
 struct Var(VARIANT);
@@ -129,8 +127,6 @@ fn none<T>() -> Result<T> {
     Err(Error::empty())
 }
 
-// --- Finding views ---------------------------------------------------------
-
 /// The surface and the exposed view a provider stands for.
 struct Target {
     surface: Rc<Surface>,
@@ -177,8 +173,6 @@ fn simple(key: u64, view: Option<&NshView>) -> IRawElementProviderSimple {
     }
 }
 
-// --- Windows ---------------------------------------------------------------
-
 /// The root view and native window of window `window` (`ROOT_ID`: the main
 /// one; else a window of the app's own, by its dialog root).
 fn window(surface: &Surface, window: NodeId) -> Option<(NshView, HWND)> {
@@ -209,8 +203,6 @@ fn scale_in(surface: &Surface, window: NodeId, hwnd: HWND) -> f32 {
 fn runtime_id(id: NodeId) -> [i32; 2] {
     [UiaAppendRuntimeId as i32, id as i32]
 }
-
-// --- Geometry --------------------------------------------------------------
 
 /// Where `child` goes in `parent`'s coordinates.
 fn local(parent: &NshView, child: &NshView) -> Option<Mat4> {
@@ -297,8 +289,6 @@ fn hit(view: &NshView, m: &Mat4, x: f32, y: f32) -> Option<NshView> {
     }
     inside.then(|| view.clone())
 }
-
-// --- Events ----------------------------------------------------------------
 
 /// Views came or went: the tree under the root is read again.
 pub(super) fn structure_changed(surface: &Rc<Surface>) {
@@ -523,8 +513,6 @@ pub(super) fn get_object(
     Some(unsafe { UiaReturnRawElementProvider(hwnd, wparam, lparam, &root) })
 }
 
-// --- The root --------------------------------------------------------------
-
 /// A window's content: the fragment root.
 #[implement(
     IRawElementProviderSimple,
@@ -651,8 +639,6 @@ impl IRawElementProviderFragmentRoot_Impl for Root_Impl {
         }
     }
 }
-
-// --- Elements --------------------------------------------------------------
 
 /// One exposed view.
 #[implement(

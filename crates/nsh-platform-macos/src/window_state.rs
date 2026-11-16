@@ -122,8 +122,6 @@ impl Drop for Watch {
     }
 }
 
-// --- Hiding a window in full screen -------------------------------------------------------
-
 /// A full screen window has a space of its own. Ordered out there, it
 /// leaves the space behind, empty, and the user on it: a window the app
 /// hides in full screen leaves full screen first and is ordered out once

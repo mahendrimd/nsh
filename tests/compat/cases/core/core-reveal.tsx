@@ -1,8 +1,6 @@
 import { Scroll, Text, View, signal } from "nsh";
 import type { ViewRef } from "nsh";
 
-// Each form of the options: the call is there and takes them; an
-// unknown alignment throws a `TypeError`.
 function App() {
   const rows: ViewRef[] = [];
   const called = signal("none");
@@ -28,8 +26,7 @@ function App() {
       {button("end", () => rows[0].reveal({ vertical: "end", horizontal: "start", animated: true }))}
       {button("unknown", () => {
         try {
-          // @ts-expect-error: not an alignment
-          rows[5].reveal({ vertical: "middle" });
+          rows[5].reveal({ vertical: "middle" as never });
           failure.set("returned");
         } catch (e) {
           failure.set(e instanceof TypeError ? "TypeError" : "other");

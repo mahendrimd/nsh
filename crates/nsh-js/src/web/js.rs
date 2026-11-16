@@ -222,8 +222,6 @@ macro_rules! trace {
 }
 pub(crate) use trace;
 
-// --- Values ---------------------------------------------------------------
-
 #[inline]
 pub(crate) fn is_undefined(v: Raw) -> bool {
     // SAFETY: an inline tag check.
@@ -457,8 +455,6 @@ pub(crate) fn get_method(cx: Ctx, obj: Raw, name: &str) -> R<Option<V>> {
     Ok(Some(f))
 }
 
-// --- Errors ---------------------------------------------------------------
-
 pub(crate) fn type_error(cx: Ctx, message: &str) -> Throw {
     let m = cstr(message);
     // SAFETY: throws on a live context; `%s` keeps the message literal.
@@ -537,8 +533,6 @@ pub(crate) fn type_error_value(cx: Ctx, message: &str) -> V {
     take_exception(cx)
 }
 
-// --- Natives --------------------------------------------------------------
-
 /// The arguments of a native call.
 #[derive(Clone, Copy)]
 pub(crate) struct Args<'a>(&'a [Raw]);
@@ -609,8 +603,6 @@ pub(crate) fn function(cx: Ctx, name: &CStr, f: Native, length: c_int) -> R<V> {
     })
 }
 
-// --- Closures -------------------------------------------------------------
-
 /// A closure's code: its captured values and the call's arguments.
 pub(crate) type ClosureFn = Box<dyn Fn(Ctx, &[V], Args<'_>) -> R<V>>;
 
@@ -637,8 +629,6 @@ pub(crate) fn closure(
         },
     )
 }
-
-// --- Promises -------------------------------------------------------------
 
 /// A new promise and its resolving functions.
 pub(crate) struct Deferred {
@@ -771,8 +761,6 @@ pub(crate) fn upon(
     Ok(())
 }
 
-// --- Iteration ------------------------------------------------------------
-
 /// Calls `f` with each value `iterable` yields (sync iteration protocol).
 pub(crate) fn for_each(cx: Ctx, iterable: Raw, mut f: impl FnMut(V) -> R<()>) -> R<()> {
     let method = get_atom(cx, iterable, qjs::JS_ATOM_Symbol_iterator as _)?;
@@ -845,8 +833,6 @@ pub(crate) fn record(cx: Ctx, obj: Raw) -> R<Vec<(String, V)>> {
     unsafe { qjs::JS_FreePropertyEnum(cx, tab, len) };
     result.map(|()| out)
 }
-
-// --- Bytes ----------------------------------------------------------------
 
 /// The bytes of an ArrayBuffer or a view (borrowed until JS runs).
 ///

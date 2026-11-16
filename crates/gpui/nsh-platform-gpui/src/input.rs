@@ -485,14 +485,10 @@ impl Wheel {
     }
 }
 
-// --- Timers -------------------------------------------------------------------------
-
 /// Runs `f` on this (main) thread after `ms` milliseconds.
 fn after_ms(ms: u64, f: impl FnOnce() + 'static) {
     crate::rt::after_ms(ms, f);
 }
-
-// --- The views' hooks ---------------------------------------------------------------
 
 /// Forgets every gesture (the app stopped).
 pub(crate) fn reset(surface: &Surface) {
@@ -669,8 +665,6 @@ pub(crate) fn command(surface: &Rc<Surface>, _id: NodeId, command: &Command) {
         _ => {}
     }
 }
-
-// --- Cursors ------------------------------------------------------------------------
 
 /// The cursor of a CSS `cursor` value, `None` to inherit the parent's.
 fn css_cursor(cursor: nsh_core::Cursor) -> Option<Cursor> {
@@ -1116,8 +1110,6 @@ pub(crate) fn file_drop_target(surface: &Surface, x: f32, y: f32) -> Option<NshV
         view = view.parent_view()?;
     }
 }
-
-// --- Events from the window ---------------------------------------------------------
 
 /// A pointer event from the window.
 pub(crate) fn pointer(surface: &Rc<Surface>, event: PointerEvent) {
@@ -1705,8 +1697,6 @@ pub(crate) fn focusable_at(surface: &Surface, x: f32, y: f32) -> bool {
     })
 }
 
-// --- Hit testing --------------------------------------------------------------------
-
 /// What is under a point.
 struct Hit {
     /// The innermost view.
@@ -1850,8 +1840,6 @@ fn gesture_values(surface: &Surface, view: &NshView, id: NodeId) -> GestureValue
         .map(|(_, values)| *values)
         .unwrap_or_default()
 }
-
-// --- Pointers -----------------------------------------------------------------------
 
 fn take(surface: &Surface, key: Key) -> Option<Pointer> {
     let mut pointers = surface.input.pointers.borrow_mut();
@@ -2356,8 +2344,6 @@ fn release_pressed(surface: &Surface, p: &mut Pointer) {
     }
 }
 
-// --- Presses ------------------------------------------------------------------------
-
 /// The press a pointer down at `(x, y)` on `target` starts: the pressable
 /// text span under it, else the innermost enabled view listening to
 /// presses.
@@ -2459,8 +2445,6 @@ fn released_inside(view: &NshView, x: f32, y: f32) -> bool {
     )
 }
 
-// --- Pans ---------------------------------------------------------------------------
-
 fn pan_payload(surface: &Surface, id: NodeId, t: (f32, f32), v: (f32, f32)) -> EventPayload {
     let (value_x, value_y) = surface.anim.borrow().pan_values(id);
     EventPayload::Pan {
@@ -2507,8 +2491,6 @@ fn pan_end(surface: &Rc<Surface>, view: &NshView, p: &Pointer, write: bool) {
         surface.event(id, EventKind::PanEnd, payload);
     }
 }
-
-// --- Pinch and rotation -------------------------------------------------------------
 
 fn transform_payload(key: &'static str, amount: f32) -> EventPayload {
     EventPayload::Map(vec![
@@ -2749,8 +2731,6 @@ fn wheel_zoom(surface: &Rc<Surface>, x: f32, y: f32, dy: f32) -> bool {
 fn zoom_factor(dy: f32) -> f32 {
     input::zoom_factor(dy / ZOOM_NOTCH.0)
 }
-
-// --- Hover --------------------------------------------------------------------------
 
 /// The mouse moved to `(x, y)` with `button` held: updates `HOVERED`
 /// along the views under it and the hosted item under it; returns what is
@@ -3022,8 +3002,6 @@ fn set_hover_item(surface: &Rc<Surface>, item: Option<Item>, at: (f32, f32), mod
         item.send(surface, PointerKind::Move, at, 0, modifiers);
     }
 }
-
-// --- Wheel and touchpad scrolling ---------------------------------------------------
 
 /// How a scroll event scrolls.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -4218,8 +4196,6 @@ mod tests {
         touchpad_pinch(&surface, 300.0, 200.0, 0.0, GesturePhase::Ended);
         assert_eq!(zoom(&scroll).0, z);
     }
-
-    // --- Raw keys -----------------------------------------------------------------
 
     /// A GPUI keystroke as a platform reports it, with no modifiers.
     fn stroke_of(key: &str, key_char: Option<&str>) -> gpui::Keystroke {

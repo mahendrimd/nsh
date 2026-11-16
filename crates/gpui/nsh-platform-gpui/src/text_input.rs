@@ -635,8 +635,6 @@ fn xalign(config: &InputConfig) -> f32 {
     }
 }
 
-// --- Focus -------------------------------------------------------------------
-
 /// What waits for the next field.
 enum Held {
     Text(String),
@@ -1108,8 +1106,6 @@ pub(crate) fn wants_text(surface: &Surface) -> bool {
         .is_some_and(|input| input.config.borrow().editable)
 }
 
-// --- The input method ---------------------------------------------------------
-
 /// GPUI's input handler calls ([`crate::app::AppView`]'s
 /// `EntityInputHandler`), for the surface's focused field. Ranges are
 /// UTF-16 offsets of the field's text with the composition in it at the
@@ -1435,8 +1431,6 @@ fn configuration_of(c: &InputConfig) -> gpui::TextInputConfiguration {
     }
 }
 
-// --- Edits and events ----------------------------------------------------------
-
 /// Sends `kind` if JS listens to it.
 fn send(
     surface: &Surface,
@@ -1608,8 +1602,6 @@ fn return_key(behavior: SubmitBehavior, multiline: bool, modifiers: Modifiers) -
         SubmitBehavior::BlurAndSubmit | SubmitBehavior::Newline => Some(true),
     }
 }
-
-// --- Contracts -----------------------------------------------------------------
 
 /// Sets up an input view.
 pub(crate) fn create(surface: &Rc<Surface>, view: &NshView) {
@@ -2466,8 +2458,6 @@ fn vertical(input: &InputState, down: bool, page: bool) -> usize {
     let at = layout.hit(goal, target);
     model.text_at(at, secure)
 }
-
-// --- The caret's blinking ----------------------------------------------------
 
 /// The caret blinks on one main-thread timer for all surfaces, running
 /// only while some field has the focus of a focused surface whose window

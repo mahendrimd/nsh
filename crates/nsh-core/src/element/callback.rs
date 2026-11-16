@@ -491,8 +491,6 @@ impl<A: CallbackArgs + 'static, R: CallbackRet + 'static> Arg for Option<Callbac
     }
 }
 
-// --- Tracing ----------------------------------------------------------------------
-
 /// Where a class reports the callbacks its value keeps, for QuickJS's
 /// collector: a callback whose function reaches the instance's own JS
 /// object would keep both alive forever otherwise.

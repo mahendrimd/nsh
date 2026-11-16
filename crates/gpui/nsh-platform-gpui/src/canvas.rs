@@ -871,8 +871,6 @@ fn paint_text(cx: &mut DrawCx<'_>, runs: &[GlyphRun], origin: (f32, f32)) {
     cx.clip = window_clip;
 }
 
-// --- Recording -------------------------------------------------------------
-
 /// A rectangle of whole device pixels.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct IRect {
@@ -1087,8 +1085,6 @@ fn shadow_reach(drawing: &Drawing, k: f64) -> i32 {
     }
     (blur + offset).ceil().min(f64::from(MAX_SIDE)) as i32
 }
-
-// --- Replay ----------------------------------------------------------------
 
 /// Canvas' drawing state (`save` / `restore`).
 #[derive(Clone)]
@@ -1403,8 +1399,6 @@ impl<'a> Replay<'a> {
         }
     }
 
-    // --- Paths ---
-
     /// Adds `op` (in user space) to `path` (in pixmap coordinates).
     fn path_op(&self, path: &mut PathBuf, op: &PathOp) {
         let m = self.state.transform;
@@ -1682,8 +1676,6 @@ impl<'a> Replay<'a> {
         self.state.clip = Some((Rc::new(mask), bounds));
     }
 
-    // --- Painting ---
-
     /// Fills or strokes `path` (pixmap coordinates) with the state's
     /// paint, alpha, composite operation and shadow.
     fn paint_path(&mut self, path: sk::Path, mode: Mode) {
@@ -1906,8 +1898,6 @@ impl<'a> Replay<'a> {
         );
     }
 
-    // --- Text ---
-
     fn text_op(&mut self, text: &Arc<str>, x: f64, y: f64, max_width: Option<f32>, mode: Mode) {
         if text.is_empty() || self.state.singular {
             return;
@@ -2054,8 +2044,6 @@ impl<'a> Replay<'a> {
         });
     }
 
-    // --- Images ---
-
     fn image(&mut self, uri: &str, density: f32, source: Option<[f32; 4]>, dest: &[Num; 4]) {
         if self.state.singular {
             return;
@@ -2103,8 +2091,6 @@ impl<'a> Replay<'a> {
 /// What paints a shape: on a pixmap, through a transform from pixmap
 /// coordinates, inside a mask, with a blend mode.
 type Draw<'a> = &'a dyn Fn(&mut sk::Pixmap, sk::Transform, Option<&sk::Mask>, sk::BlendMode);
-
-// --- Glyph outlines -----------------------------------------------------------
 
 /// Font files registered by the app (`asset:/` fonts), for
 /// [`font_file`] to find besides the system's.
@@ -2587,8 +2573,6 @@ fn blend_mode(c: Composite) -> sk::BlendMode {
     }
 }
 
-// --- Shadows -----------------------------------------------------------------
-
 /// The pixels of a shape within `bounds` (pixmap pixels) whose shadow,
 /// blurred with standard deviation `sigma` and moved by `offset`, falls
 /// on `layer`: the layer moved back by the offset and grown by the blur's
@@ -2752,8 +2736,6 @@ fn box_pass(src: &[u8], dst: &mut [u8], w: usize, h: usize, r: usize, horizontal
     }
 }
 
-// --- Gradients ---------------------------------------------------------------
-
 /// A gradient's colors at `GRADIENT_STEPS` offsets, premultiplied and
 /// multiplied by `alpha`.
 fn gradient_table(g: &CanvasGradient, alpha: f32) -> Vec<[f32; 4]> {
@@ -2907,8 +2889,6 @@ fn middle_color(g: &CanvasGradient) -> Color {
         n => g.stops[n / 2].1,
     }
 }
-
-// --- Geometry ----------------------------------------------------------------
 
 /// A point.
 type Pt = (f64, f64);

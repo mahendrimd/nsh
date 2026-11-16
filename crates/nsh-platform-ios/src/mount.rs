@@ -4201,8 +4201,6 @@ impl Mounter {
             && top.unwrap_or(true)
     }
 
-    // --- Split views (`crate::split`) -------------------------------------
-
     /// The split whose compact stack shows stack `id`'s pages, while it is
     /// collapsed.
     fn collapsed_split_of(&self, id: NodeId) -> Option<NodeId> {

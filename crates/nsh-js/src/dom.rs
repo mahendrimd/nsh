@@ -1041,8 +1041,6 @@ unsafe extern "C" fn node_mark(rt: *mut qjs::JSRuntime, obj: JsValue, mark: qjs:
     unsafe { qjs::JS_MarkValue(rt, data.popped, mark) };
 }
 
-// --- The tree mirror ----------------------------------------------------------
-
 /// The node after `child` in its parent (`None`: the last one, or not a
 /// child).
 fn next_sibling(cx: *mut JsContext, child: JsValue) -> Option<JsValue> {
@@ -1375,8 +1373,6 @@ fn collect_ids(cx: *mut JsContext, node: JsValue, ids: &mut Vec<NodeId>) {
         }
     }
 }
-
-// --- Elements, text, props -----------------------------------------------------
 
 /// `element(tag)`: a new host element.
 unsafe extern "C" fn element(
@@ -1984,8 +1980,6 @@ unsafe extern "C" fn spread_run(
         }
     }
 }
-
-// --- Children -------------------------------------------------------------------
 
 /// What a child value renders as.
 enum Item {
@@ -2621,8 +2615,6 @@ fn reconcile(
     }
     Ok(())
 }
-
-// --- Components and control flow ------------------------------------------------
 
 /// `merge(...sources)`: a new object with the own enumerable properties of
 /// each source, later ones winning; getters stay getters (props spread
@@ -3390,8 +3382,6 @@ fn render_pending(cx: *mut JsContext, each: JsValue, id: NodeId) -> Result<(), (
     }
 }
 
-// --- Context ----------------------------------------------------------------------
-
 /// A context's default value (owned).
 struct ContextData {
     default: JsValue,
@@ -3556,8 +3546,6 @@ unsafe extern "C" fn children_run(
     }
 }
 
-// --- Mounting -----------------------------------------------------------------------
-
 /// `mount(App, props)`: renders `App` into the surface; returns a function
 /// that removes it.
 pub(crate) unsafe extern "C" fn mount(
@@ -3706,8 +3694,6 @@ unsafe extern "C" fn setup(
     }
 }
 
-// --- Events ---------------------------------------------------------------------
-
 /// The handler node `id` has for `event` (owned), if any.
 pub(crate) fn handler(cx: *mut JsContext, id: NodeId, event: EventKind) -> Option<JsValue> {
     let d = dom(cx);
@@ -3741,8 +3727,6 @@ pub(crate) fn handler(cx: *mut JsContext, id: NodeId, event: EventKind) -> Optio
         .find(|&&(e, _)| e == event)
         .map(|&(_, h)| unsafe { qjs::JS_DupValue(cx, h) })
 }
-
-// --- The primitives as components -----------------------------------------------------
 
 /// A component rendering host element `tag` with its props (children too
 /// when `children`): what `nsh`'s `View`, `WebView`, ...
@@ -3917,8 +3901,6 @@ pub(crate) fn catch_listener_failure(cx: *mut JsContext, id: NodeId) -> bool {
     let owner = unsafe { (*p).owner };
     reactive::catch_pending(cx, owner)
 }
-
-// --- Error boundaries -------------------------------------------------------------
 
 /// `ErrorBoundary({ fallback, children })`: its children, or its fallback
 /// once something under them failed (a component's body, a binding, an

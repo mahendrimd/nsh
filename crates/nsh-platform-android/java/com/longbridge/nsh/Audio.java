@@ -18,6 +18,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.file.Files;
 import java.util.ArrayList;
 
 /**
@@ -151,8 +152,6 @@ final class Audio {
         }
     }
 
-    // --- Reports ---------------------------------------------------------------
-
     private void report(int id, String kind, Object... fields) {
         String[] keys = new String[2 + fields.length / 2];
         Object[] values = new Object[keys.length];
@@ -171,8 +170,6 @@ final class Audio {
     private void failed(int id, String error, String message) {
         report(id, "failed", "error", error, "message", message == null ? "" : message);
     }
-
-    // --- Sounds ----------------------------------------------------------------
 
     private static final class Sound {
         final int id;
@@ -202,10 +199,16 @@ final class Audio {
     }
 
     private static void deleteFile(Sound s) {
-        if (s.file != null) {
-            //noinspection ResultOfMethodCallIgnored
-            s.file.delete();
-            s.file = null;
+        deleteTemporaryFile(s.file);
+        s.file = null;
+    }
+
+    private static void deleteTemporaryFile(File file) {
+        if (file == null) return;
+        try {
+            Files.deleteIfExists(file.toPath());
+        } catch (IOException | SecurityException e) {
+            Log.w(TAG, "Could not remove temporary sound file", e);
         }
     }
 
@@ -214,8 +217,7 @@ final class Audio {
         File dir = new File(mounter.context.getCacheDir(), "nsh-audio");
         File file = null;
         try {
-            //noinspection ResultOfMethodCallIgnored
-            dir.mkdirs();
+            Files.createDirectories(dir.toPath());
             file = File.createTempFile("sound", ".bin", dir);
             try (FileOutputStream out = new FileOutputStream(file)) {
                 out.write(bytes);
@@ -241,8 +243,7 @@ final class Audio {
                 extractor.release();
             }
             if (!audio) {
-                //noinspection ResultOfMethodCallIgnored
-                file.delete();
+                deleteTemporaryFile(file);
                 failed(id, "decode", "not audio the platform decodes: " + hint);
                 return;
             }
@@ -255,8 +256,7 @@ final class Audio {
             sound.bytes = keptMs * sampleRate / 1000 * channels * 2;
             if (truncated) {
                 // SoundPool cannot stop short: a minutes-long clip would fill memory. Reported, not loaded.
-                //noinspection ResultOfMethodCallIgnored
-                file.delete();
+                deleteTemporaryFile(file);
                 sounds.put(id, sound);
                 report(id, "loaded", "durationMs", sound.durationMs, "bytes", sound.bytes, "truncated", true);
                 return;
@@ -271,16 +271,12 @@ final class Audio {
             sounds.put(id, sound);
             byPool.put(sound.poolId, sound);
         } catch (IOException | RuntimeException e) {
-            if (file != null) {
-                //noinspection ResultOfMethodCallIgnored
-                file.delete();
-            }
+            deleteTemporaryFile(file);
             Log.w(TAG, "sound " + id + " did not load", e);
             failed(id, "decode", e.getMessage());
         }
     }
 
-    /** {@code SoundPool}'s answer to a load. */
     private void loaded(SoundPool soundPool, int poolId, int status) {
         Sound sound = byPool.get(poolId);
         // Unloaded meanwhile: nothing is reported of it.
@@ -327,8 +323,6 @@ final class Audio {
             if (pool != null) pool.unload(sound.poolId);
         }
     }
-
-    // --- Players ---------------------------------------------------------------
 
     private final class Player {
         final int id;
@@ -599,8 +593,6 @@ final class Audio {
             releasePlayer();
             abandonFocus();
         }
-
-        // --- Audio focus, as VideoBox's --------------------------------------------
 
         AudioAttributes attributes() {
             return new AudioAttributes.Builder()

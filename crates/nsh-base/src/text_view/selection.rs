@@ -140,7 +140,6 @@ fn locate(plain: &str, text: &str, start: Option<u32>) -> Option<(usize, usize)>
     Some((hay[i].0, last_at + last.len_utf8()))
 }
 
-// --- Cutting ----------------------------------------------------------------
 //
 // Walks the document as `Document::plain_text` writes it, keeping what
 // falls in `from..to` (bytes of that text).
@@ -408,8 +407,6 @@ fn cut(doc: &Document, from: usize, to: usize) -> Document {
     Document::new(blocks)
 }
 
-// --- Markdown ---------------------------------------------------------------
-
 /// `doc` as Markdown.
 pub(crate) fn to_markdown(doc: &Document) -> String {
     let mut out = String::new();
@@ -675,8 +672,6 @@ fn escape_markdown(text: &str) -> String {
     }
     out
 }
-
-// --- HTML -------------------------------------------------------------------
 
 /// `doc` as HTML.
 pub(crate) fn to_html(doc: &Document) -> String {

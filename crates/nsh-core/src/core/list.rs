@@ -959,8 +959,6 @@ impl ListState {
             })
     }
 
-    // --- Geometry ----------------------------------------------------------
-
     fn effective(&self, i: usize) -> f32 {
         let s = self.sizes[i];
         if s.is_nan() { self.estimated } else { s }
@@ -1183,8 +1181,6 @@ impl ListState {
     pub(super) fn column_of(&self, i: u32) -> u32 {
         i % self.columns
     }
-
-    // --- Updates -----------------------------------------------------------
 
     pub(super) fn set_count(&mut self, count: u32) {
         if count == self.count {
@@ -1563,8 +1559,6 @@ impl ListState {
         }
     }
 
-    // --- Cells -------------------------------------------------------------
-
     pub(super) fn add_slot_cell(&mut self, slot: CellSlot, cell: u32) {
         let s = match slot {
             CellSlot::Item(s) => s as usize,
@@ -1642,8 +1636,6 @@ impl ListState {
             self.dirty = true;
         }
     }
-
-    // --- Window ------------------------------------------------------------
 
     /// Item range `first..=last` of rows overlapping the natural span
     /// `[start, end]`, or `None`.

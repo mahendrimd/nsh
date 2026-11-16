@@ -2130,8 +2130,6 @@ fn selection_rects(
         .collect()
 }
 
-// ---- Selection ----
-
 /// How far (points) the mouse moves on selectable text before a drag
 /// selects: past input's press slop where the press would fire (a link, an
 /// `onPress`), so a click never does both.

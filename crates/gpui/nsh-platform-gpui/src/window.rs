@@ -193,8 +193,6 @@ pub(crate) fn invalidate_all(surface: &Surface) {
     }
 }
 
-// --- Input ------------------------------------------------------------------------------
-
 /// While dropped later, the surface's input picks views in the root of
 /// window `root` (none: the main window's) and its points are that
 /// window's.
@@ -400,8 +398,6 @@ pub(crate) fn escape(
     true
 }
 
-// --- `nsh test`'s agent -------------------------------------------------------------------
-
 /// Runs `f` in window `id` of the app's own, as its input runs: on its GPUI
 /// window, with its root the input root, its view focused first when
 /// `focus` (a press focuses it). `None` while it is not open.
@@ -494,8 +490,6 @@ pub(crate) fn handle(surface: &Surface, id: NodeId) -> Option<AnyWindowHandle> {
 pub(crate) fn is_open(surface: &Surface, id: NodeId) -> bool {
     get(surface, id).is_some_and(|w| w.handle.get().is_some())
 }
-
-// --- Running in the background ----------------------------------------------------------
 
 /// The standalone app runs in the background ([`crate::AppOptions::background`],
 /// `nsh test`'s apps): it never activates, so the keyboard stays with the
@@ -663,8 +657,6 @@ fn key_changed(root: gpui::AnyView, window: &mut Window, cx: &mut App) {
     }
 }
 
-// --- Where windows open -----------------------------------------------------------------
-
 /// Where [`crate::run_app`]'s windows open ([`crate::AppOptions::display`],
 /// [`crate::AppOptions::keep_size`]).
 struct Placement {
@@ -761,8 +753,6 @@ fn gpui_displays(cx: &App) -> Vec<(gpui::DisplayId, Bounds<Pixels>)> {
     displays
 }
 
-// --- The close policies -----------------------------------------------------------------
-
 /// What a close press does to a window: whether it closes, decided by the
 /// app's `closeOnPress` beforehand.
 pub(crate) fn closes_on_press(close_on_press: Option<bool>) -> bool {
@@ -843,8 +833,6 @@ pub(crate) fn main_should_close(surface: &Surface, window: &mut Window, cx: &mut
     }
     !crate::chrome::ask_to_close(surface, crate::CloseRequest::Close, window, cx)
 }
-
-// --- Commands ---------------------------------------------------------------------------
 
 /// A desktop command addressed to node `id`: the main window's ([`ROOT_ID`])
 /// go to the chrome, the others to the window of the app's own showing
@@ -1294,8 +1282,6 @@ pub(crate) fn background(
     }
 }
 
-// --- Opening and closing ----------------------------------------------------------------
-
 /// Shows dialog root `view` in a new window.
 fn open(surface: &Rc<Surface>, view: &NshView, open: &OpenWindow) {
     let id = view.id();
@@ -1639,8 +1625,6 @@ fn destroy(surface: &Surface, w: &Rc<AppWindow>) {
     }
 }
 
-// --- State ------------------------------------------------------------------------------
-
 /// The state of GPUI window `window` (`visible` unless the app or a policy
 /// hid it).
 fn read_state(window: &Window, visible: bool, cx: &App) -> WindowState {
@@ -1868,8 +1852,6 @@ fn display_id(d: &dyn gpui::PlatformDisplay) -> DisplayId {
 fn find_display(cx: &App, id: DisplayId) -> Option<std::rc::Rc<dyn gpui::PlatformDisplay>> {
     cx.displays().into_iter().find(|d| display_id(&**d) == id)
 }
-
-// --- The view ---------------------------------------------------------------------------
 
 /// The GPUI view of a window of the app's own.
 pub(crate) struct WindowView {

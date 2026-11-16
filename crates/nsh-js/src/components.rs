@@ -142,8 +142,6 @@ fn handler_name(event: &str) -> String {
     }
 }
 
-// --- Calls and their results -----------------------------------------------------------
-
 /// A new call number (never 0: no reply).
 pub(crate) fn next_call(cx: *mut JsContext) -> u32 {
     let c = components(cx);
@@ -600,8 +598,6 @@ fn settle(cx: *mut JsContext, call: u32, result: JsResult) -> Result<(), JsValue
     }
 }
 
-// --- Modules ------------------------------------------------------------------------
-
 /// A function of a module: one that runs in the JS call, or one sending
 /// what it runs to the core.
 pub(crate) fn module_function(cx: *mut JsContext, module: &ModuleSpec, function: &str) -> JsValue {
@@ -790,8 +786,6 @@ pub(crate) fn add_runtime_functions(
     }
 }
 
-// --- Components --------------------------------------------------------------------
-
 /// The function rendering component `spec` (with the functions of a module
 /// of the same name on it).
 pub(crate) fn component(
@@ -879,7 +873,7 @@ fn render_component(
     unsafe { qjs::JS_FreeValue(cx, name) };
     r?;
     // One holder per slot the app fills (props are fixed per JSX site).
-    let mut anchor: Option<Owned> = None;
+    let mut first_slot_holder: Option<Owned> = None;
     for slot in spec.slots() {
         if !has(cx, props, slot) {
             continue;
@@ -892,8 +886,8 @@ fn render_component(
         let reader = Owned(cx, prop_reader(cx, props, slot));
         dom::insert_value_at(cx, holder.1, reader.1, None)?;
         dom::insert_node(cx, node, holder.1, None)?;
-        if anchor.is_none() {
-            anchor = Some(holder);
+        if first_slot_holder.is_none() {
+            first_slot_holder = Some(holder);
         }
     }
     // A component with rows: a list of the app's data and row renderer as
@@ -930,8 +924,8 @@ fn render_component(
         unsafe { qjs::JS_FreeValue(cx, slot_name) };
         r?;
         dom::insert_node(cx, node, holder.1, None)?;
-        if anchor.is_none() {
-            anchor = Some(holder);
+        if first_slot_holder.is_none() {
+            first_slot_holder = Some(holder);
         }
     }
     // The ref of a component with methods: an object calling them.
@@ -1060,8 +1054,6 @@ fn render_component(
     } else {
         unsafe { qjs::JS_FreeValue(cx, ref_) };
     }
-    // Before the slots' holders: clearing the children must not remove
-    // them.
     if spec.takes_children() && has(cx, props, "children") {
         let reader = Owned(cx, prop_reader(cx, props, "children"));
         let children = match &lazy {
@@ -1082,7 +1074,12 @@ fn render_component(
                 Owned(cx, reactive::finish_value(cx, memo))
             }
         };
-        dom::insert_value_at(cx, node, children.1, anchor.as_ref().map(|a| a.1))?;
+        dom::insert_value_at(
+            cx,
+            node,
+            children.1,
+            first_slot_holder.as_ref().map(|holder| holder.1),
+        )?;
     }
     Ok(guard.take())
 }
@@ -1366,8 +1363,6 @@ unsafe extern "C" fn on_native_event(
         r
     }
 }
-
-// --- Render functions ----------------------------------------------------------------
 
 /// A component's render functions: its props, what they rendered by
 /// (prop, key) (`[holder, root]`), its host and the owner it was rendered

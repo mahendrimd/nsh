@@ -611,8 +611,6 @@ fn menu_role(name: &str) -> Option<crate::desktop::MenuRole> {
     })
 }
 
-// --- Whole variants ---------------------------------------------------------
-
 /// `selectionMenu`: `nsh/desktop`'s `MenuItem` items. Handlers (`onSelect`)
 /// are taken by the JS runtime when it sets the prop; this decode leaves
 /// their ids at 0.

@@ -945,8 +945,6 @@ fn draw_canvas(cx: &mut DrawCx<'_>, state: &ViewState) {
     }
 }
 
-// --- Recording -------------------------------------------------------------
-
 /// The device contexts recording uses, by nesting level, and the stroke
 /// styles of the device's factory.
 #[derive(Default)]
@@ -1044,8 +1042,6 @@ fn push_mask(dc: &ID2D1DeviceContext, mask: &ID2D1Geometry, opacity: f32) {
         std::mem::ManuallyDrop::drop(&mut params.geometricMask);
     }
 }
-
-// --- Replay ----------------------------------------------------------------
 
 /// Canvas' drawing state (`save` / `restore`).
 #[derive(Clone)]
@@ -1380,8 +1376,6 @@ impl<'a> Replay<'a> {
         Ok(())
     }
 
-    // --- Paths ---
-
     /// Adds `op` (in user space) to `path` (in the view's coordinates).
     fn path_op(&self, path: &mut PathBuf, op: &PathOp) {
         let m = self.state.transform;
@@ -1677,8 +1671,6 @@ impl<'a> Replay<'a> {
         self.clips.push(geometry);
         Ok(())
     }
-
-    // --- Painting ---
 
     /// Fills or strokes `geometry` (user space) with the state's paint,
     /// alpha, composite operation and shadow.
@@ -2235,8 +2227,6 @@ impl<'a> Replay<'a> {
         Ok(style)
     }
 
-    // --- Text ---
-
     fn text_op(
         &mut self,
         text: &Arc<str>,
@@ -2318,8 +2308,6 @@ impl<'a> Replay<'a> {
         };
         self.paint_geometry(&geometry, mode)
     }
-
-    // --- Images ---
 
     /// The bitmap of the image `uri`, once loaded.
     fn bitmap(&self, uri: &str) -> Option<ID2D1Bitmap1> {
@@ -2449,8 +2437,6 @@ fn gradient_stops(
         })
         .collect()
 }
-
-// --- Geometry ----------------------------------------------------------------
 
 /// A point.
 type Pt = (f64, f64);
@@ -2759,8 +2745,6 @@ fn radial([x0, y0, r0, x1, y1, r1]: [f32; 6]) -> Option<Radial> {
     })
 }
 
-// --- Strokes -----------------------------------------------------------------
-
 /// A stroke style's parameters, as a hash key.
 #[derive(PartialEq, Eq, Hash)]
 struct StrokeKey {
@@ -2801,8 +2785,6 @@ fn dash_pattern(dash: &[Points], width: f64, offset: f64) -> Option<(Vec<f32>, f
         (offset / width) as f32,
     ))
 }
-
-// --- Composite operations ----------------------------------------------------
 
 /// How an effect combines a source with what was drawn.
 enum Blend {
@@ -2855,8 +2837,6 @@ fn destructive(c: Composite) -> bool {
     )
 }
 
-// --- Conic gradients ---------------------------------------------------------
-
 /// The gradient's color at `t` (0..1): at a hard stop (two stops at one
 /// offset), the one before it, or the one after it with `after`.
 fn stop_color(g: &CanvasGradient, t: f32, after: bool) -> Color {
@@ -2898,8 +2878,6 @@ fn conic_steps(g: &CanvasGradient) -> Vec<f32> {
     steps.dedup();
     steps
 }
-
-// --- Text --------------------------------------------------------------------
 
 /// A laid-out line of canvas text.
 #[derive(Clone)]

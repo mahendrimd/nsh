@@ -596,8 +596,6 @@ fn a_sibling_coming_back_does_not_move_a_rust_input_on(
     );
 }
 
-// --- Through the native modules ------------------------------------------------
-
 const CARD: &str = r#"import { mount, signal, Text } from "nsh";
 import { Button, Card } from "test/ui";
 

@@ -170,8 +170,6 @@ fn windows<'a>(cx: *mut JsContext) -> &'a Windows {
     unsafe { &(*crate::state::state(cx)).windows }
 }
 
-// --- Helpers ---------------------------------------------------------------------------
-
 fn free(cx: *mut JsContext, v: JsValue) {
     // SAFETY: an owned value.
     unsafe { qjs::JS_FreeValue(cx, v) };
@@ -392,8 +390,6 @@ pub(crate) fn state_value(cx: *mut JsContext, state: Option<&WindowState>) -> Js
     set(cx, value, c"display", display);
     value
 }
-
-// --- Handles ---------------------------------------------------------------------------
 
 /// The methods of a `WindowRef`, by magic.
 const METHODS: &[(&CStr, c_int)] = &[
@@ -891,8 +887,6 @@ fn unregister(cx: *mut JsContext, id: NodeId) {
     }
 }
 
-// --- Opening ---------------------------------------------------------------------------
-
 /// The options' checks shared by `<Window>` and `Window.open`: decoded,
 /// on a desktop, granted by the app's capabilities. Throws otherwise.
 fn checked_options(cx: *mut JsContext, what: &str, o: JsValue) -> Result<WindowOptions, JsValue> {
@@ -1076,8 +1070,6 @@ unsafe extern "C" fn get_window(
         .and_then(|id| handle_of(cx, id))
         .unwrap_or(qjs::JS_NULL)
 }
-
-// --- <Window> ----------------------------------------------------------------------------
 
 /// `<Window id kind open onOpenChange …>`: a window of the app's own while
 /// it is open: `open` is not false and the user did not close it. Off the
@@ -1306,8 +1298,6 @@ unsafe extern "C" fn element_gone(
     unregister(cx, id);
     UNDEFINED
 }
-
-// --- Exports ---------------------------------------------------------------------------
 
 /// `Window`: the component, with `open` and `get`.
 pub(crate) fn window_export(cx: *mut JsContext) -> JsValue {

@@ -328,8 +328,6 @@ native!(
     }
 );
 
-// --- Blob URLs ------------------------------------------------------------
-
 /// A random hex string (boundaries, blob URL ids).
 pub(crate) fn random_hex() -> String {
     use std::sync::atomic::{AtomicU64, Ordering};
@@ -428,8 +426,6 @@ native!(
         Ok(V::undefined())
     }
 );
-
-// --- FormData -------------------------------------------------------------
 
 /// A value of a form entry: a string or a `File` object.
 pub(crate) enum FormValue {
@@ -669,8 +665,6 @@ native!(
         form_iterator(cx, this, Part::Values)
     }
 );
-
-// --- multipart/form-data --------------------------------------------------
 
 /// Escapes a name or filename in a part header (HTML's rule).
 fn escape_header(s: &str) -> String {

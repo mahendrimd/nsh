@@ -367,8 +367,6 @@ pub(crate) fn frame_changed(surface: &Surface, hwnd: HWND) {
     surface.invalidate();
 }
 
-// --- Commands ---------------------------------------------------------------------------
-
 /// A desktop command on the main window (on the root).
 pub(crate) fn command(surface: &Rc<Surface>, command: &DesktopCommand) {
     let hwnd = surface.hwnd();
@@ -622,8 +620,6 @@ pub(crate) fn full_screen_changed(surface: &Surface, hwnd: HWND) {
     crate::window::invalidate(hwnd);
     surface.invalidate();
 }
-
-// --- The app's title bar ----------------------------------------------------------------
 
 /// `WM_NCCALCSIZE`: with the title bar hidden, the client area reaches the
 /// window's top; without a frame, it is the whole window.
@@ -1373,8 +1369,6 @@ use windows::{
     core::HSTRING,
 };
 
-// --- Menus ------------------------------------------------------------------------------
-
 type SetPreferredAppMode = unsafe extern "system" fn(i32) -> i32;
 type FlushMenuThemes = unsafe extern "system" fn();
 
@@ -1963,8 +1957,6 @@ pub(crate) fn shortcut(surface: &Rc<Surface>, event: &KeyEvent) -> bool {
         None => false,
     }
 }
-
-// --- The dark menu bar ------------------------------------------------------------------
 
 fn colorref(c: u32) -> COLORREF {
     COLORREF(c)

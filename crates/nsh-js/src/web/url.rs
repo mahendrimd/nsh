@@ -225,8 +225,6 @@ pub(crate) fn params_string(cx: Ctx, v: Raw) -> R<String> {
     Ok(serialize(&params(cx, v)?.list))
 }
 
-// --- URLSearchParams ------------------------------------------------------
-
 /// After the parameters changed: the URL's query.
 fn update(cx: Ctx, this: Raw) -> R<()> {
     let (url, query) = {

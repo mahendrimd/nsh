@@ -93,7 +93,6 @@ function InspectRow(props: { label: string; value: string; tone?: "accent" | "te
   );
 }
 
-// ---------------------------------------------------------------------------
 // Held arrows: a canvas puck that moves while its arrows are held. The held
 // set is the app's: a press adds an arrow, a release removes it, auto-repeat
 // only counts, and losing the focus releases everything.
@@ -347,7 +346,6 @@ function HeldArrows() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Modifier chords: a terminal-like surface of real keys, the held modifiers
 // lit, and the last transition's key, code, repeat flag and capture decision.
 
@@ -507,7 +505,6 @@ function ModifierChords() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // Nested focus and bubbling: the child mounts a capture rule and handles its
 // chords; the parent hears the same transitions and acts only where the
 // mounted rule did not consume the key.
@@ -626,7 +623,6 @@ function CaptureAndBubbling() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // A native Input inside a capture ancestry: the ancestor takes Space, Enter
 // and Mod+Shift+Y from a custom pad, while the Input keeps its editing, text
 // and composition.

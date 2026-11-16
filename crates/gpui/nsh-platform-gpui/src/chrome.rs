@@ -384,8 +384,6 @@ fn push(surface: &Surface, op: Op) {
     surface.invalidate();
 }
 
-// --- Commands ---------------------------------------------------------------------------
-
 /// A desktop command for the main window (on the root).
 pub(crate) fn command(surface: &Rc<Surface>, command: &DesktopCommand) {
     let c = &surface.chrome;
@@ -559,8 +557,6 @@ fn mac_only(role: Option<MenuRole>) -> bool {
         Some(MenuRole::About | MenuRole::Hide | MenuRole::HideOthers | MenuRole::ShowAll)
     )
 }
-
-// --- Keys -------------------------------------------------------------------------------
 
 /// The shortcut key of virtual key `vk`, if it can be one.
 fn shortcut_key(vk: u16) -> Option<Key> {
@@ -741,8 +737,6 @@ pub(crate) fn shortcut(surface: &Rc<Surface>, event: &KeyEvent) -> bool {
     }
     menus::mnemonic(surface, &pressed)
 }
-
-// --- The window -------------------------------------------------------------------------
 
 /// Hands `request` to the embedding app's handler, after the event that
 /// asked (the view may be rendering). False when it set none.
@@ -1478,8 +1472,6 @@ fn resize_edges() -> Vec<AnyElement> {
     .collect()
 }
 
-// --- macOS's menu bar -------------------------------------------------------------------
-
 /// An item of the native menus (macOS) was chosen.
 #[derive(Clone, PartialEq, Debug, gpui::Action)]
 #[action(namespace = nsh, no_json, no_register)]
@@ -1693,8 +1685,6 @@ fn set_native_menus(surface: &Surface, cx: &mut App) {
     cx.bind_keys(bindings);
     cx.set_menus(menus);
 }
-
-// --- Colors -----------------------------------------------------------------------------
 
 /// The chrome's colors in the app's appearance.
 #[derive(Clone, Copy)]

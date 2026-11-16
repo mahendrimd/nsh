@@ -759,8 +759,6 @@ public class NshView extends FrameLayout {
         if (handle != 0 && w > 0 && h > 0) Native.resize(handle, w / density, h / density);
     }
 
-    // --- Environment ---------------------------------------------------------
-
     private float keyboard;
     /**
      * Whether the app is in use (`lifecycle()`): its activity's state, 0 resumed (active), 1 paused or started
@@ -997,8 +995,6 @@ public class NshView extends FrameLayout {
         return safe[3];
     }
 
-    // --- Back button -------------------------------------------------------------
-
     private Object backCallback;
     private boolean backRegistered;
     private boolean exiting;
@@ -1121,8 +1117,6 @@ public class NshView extends FrameLayout {
         }
         return null;
     }
-
-    // --- Animation frames ------------------------------------------------------
 
     private boolean ticking;
     private final Choreographer.FrameCallback frame = this::onFrame;

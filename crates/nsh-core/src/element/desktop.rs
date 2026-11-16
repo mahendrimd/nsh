@@ -104,8 +104,6 @@ pub fn display(id: DisplayId) -> Option<Display> {
     displays().into_iter().find(|d| d.id == id)
 }
 
-// --- Windows ---------------------------------------------------------------------------
-
 /// Where a [`WindowRef`]'s commands go.
 #[derive(Clone, Copy)]
 enum Target {

@@ -55,8 +55,6 @@ const pointer = platform.desktop;
 /** The page's sizes: a pointer's compact tier, a touch screen's roomier one. */
 const size = pointer ? { body: 13, note: 12, row: 48, tile: 30 } : { body: 15, note: 13, row: 60, tile: 36 };
 
-// --- The document every window shares --------------------------------------------------------
-
 type TextSize = "s" | "m" | "l";
 const FONT: Record<TextSize, number> = { s: 14, m: 16, l: 19 };
 
@@ -170,8 +168,6 @@ function openPalette() {
     transparent: true,
   }).focus();
 }
-
-// --- The workspace (the gallery's window) ------------------------------------------------------
 
 /** A tool of the workspace's toolbar: an icon, its name as a tooltip and
  * for screen readers, its shortcut. */
@@ -444,8 +440,6 @@ export function WindowsDemo() {
   return <DemoPage cards={[Draft, OpenWindows, ThisWindow]} />;
 }
 
-// --- The inspector -------------------------------------------------------------------------------
-
 /** A group of the inspector, under its heading. */
 function Group(props: { title: string; children: JSX.Element }) {
   return (
@@ -510,8 +504,6 @@ function Inspector() {
   );
 }
 
-// --- The preferences dialog --------------------------------------------------------------------
-
 function Preference(props: { first?: boolean; title: string; detail: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
     <Row first={props.first}>
@@ -565,8 +557,6 @@ function PreferencesWindow() {
     </View>
   );
 }
-
-// --- The command palette -----------------------------------------------------------------------
 
 interface Action {
   item: CommandItem;
@@ -635,8 +625,6 @@ function PaletteWindow() {
     </PopIn>
   );
 }
-
-// --- The document window -------------------------------------------------------------------------
 
 type Control = "close" | "minimize" | "maximize";
 

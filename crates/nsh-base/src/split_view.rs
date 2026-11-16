@@ -225,8 +225,6 @@ pub fn SplitView(props: SplitViewProps, cx: Scope<SplitViewEvent>) -> impl IntoE
         .into_element()
 }
 
-// --- Which columns show -----------------------------------------------------
-
 /// The visibility the view shows: the app's when it controls it, else its
 /// own; and what makes the platform show it again.
 #[derive(Clone, Copy)]
@@ -286,8 +284,6 @@ impl Visibility {
         });
     }
 }
-
-// --- iOS: UISplitViewController ---------------------------------------------
 
 /// The columns on iOS: a wrapper per column placing its slot at the size
 /// the split gives the column, under the native split view.
@@ -371,8 +367,6 @@ fn column_sizes(data: &JsonValue) -> [Option<Size<Points>>; 3] {
     };
     [of(SIDEBAR), of(CONTENT), of(DETAIL)]
 }
-
-// --- Elsewhere: the dock area ----------------------------------------------
 
 /// The columns outside iOS: a dock area of fixed widths whose layout
 /// follows the visibility, in this view (the slots it places are this

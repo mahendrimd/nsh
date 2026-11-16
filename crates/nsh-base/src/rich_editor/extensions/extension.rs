@@ -486,8 +486,6 @@ impl Extension {
     }
 }
 
-// --- Resolving ---------------------------------------------------------------
-
 /// Extensions resolved for one editor: flattened, sorted, their schema
 /// built, their commands collected; the runtime parts are made from it.
 #[derive(Clone)]
@@ -721,8 +719,6 @@ impl ExtensionManager {
             .collect()
     }
 }
-
-// --- Extensions by name ------------------------------------------------------
 
 type MakeExtension = Arc<dyn Fn() -> Extension + Send + Sync>;
 

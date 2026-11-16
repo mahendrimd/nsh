@@ -519,8 +519,6 @@ impl Shell {
     }
 }
 
-// --- On the native window ---------------------------------------------------------------
-
 /// The level's place in the z-order: floating windows (and those above the
 /// taskbar, which Windows has no level of its own for) are topmost, the
 /// desktop's icons' level the bottom of the normal windows.

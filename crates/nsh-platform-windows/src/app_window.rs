@@ -549,8 +549,6 @@ fn paint(surface: &Rc<Surface>, window: &AppWindow) {
     }
 }
 
-// --- Policies ---------------------------------------------------------------------------
-
 /// The user asked to close window `id` (`WM_CLOSE`), as `reason` says: the
 /// app hears it, and with `closeOnPress` the window closes at once.
 pub(crate) fn close_press(surface: &Surface, id: NodeId, reason: CloseReason) {
@@ -648,8 +646,6 @@ fn blur(surface: &Surface, window: &AppWindow) {
     closed(surface, window.id, WindowCloseCause::Blur);
 }
 
-// --- State ------------------------------------------------------------------------------
-
 /// Window `id` moved, was resized, shown, hidden, focused or put in another
 /// mode: reported at once, except a move or a resize, reported once it
 /// settles (the end of the user's drag, or a moment without another).
@@ -722,8 +718,6 @@ pub(crate) fn title_bar_changed(surface: &Surface, id: NodeId, area: Edges<Point
 pub(crate) fn state(surface: &Surface, id: NodeId) -> Option<WindowState> {
     crate::window_state::state(get(surface, id)?.hwnd)
 }
-
-// --- Messages ---------------------------------------------------------------------------
 
 /// The messages of the window showing dialog root `id` that are not the
 /// surface's input: `Some(result)` when handled here (`Some(None)`: the

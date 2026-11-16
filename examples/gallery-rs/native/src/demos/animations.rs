@@ -166,8 +166,6 @@ fn chip(
         )
 }
 
-// --- Hero -------------------------------------------------------------------
-
 /// The hero's size.
 const S: f32 = 188.0;
 
@@ -280,8 +278,6 @@ fn Hero() -> impl IntoElement {
                 .child(api("Core, in and out", "Animated.sequence")),
         )
 }
-
-// --- Easing -----------------------------------------------------------------
 
 /// Diagonal hatching inside a rectangle.
 fn hatch(p: Painter, color: Hsla, (x, y, w, h): (f32, f32, f32, f32)) -> Painter {
@@ -522,8 +518,6 @@ fn EasingRace() -> impl IntoElement {
         )
 }
 
-// --- Composition -------------------------------------------------------------
-
 /// A composed animation of [`Composition`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Run {
@@ -684,8 +678,6 @@ fn Composition() -> impl IntoElement {
         )
 }
 
-// --- Springs ----------------------------------------------------------------
-
 /// The springs: label, stiffness, damping, tone.
 const SPRINGS: [(&str, f32, f32, AdaptiveColor); 3] = [
     ("Gentle", 120.0, 14.0, colors::INFO),
@@ -845,8 +837,6 @@ fn Springs() -> impl IntoElement {
         .child(Button::new("Release", release))
 }
 
-// --- Interpolation ----------------------------------------------------------
-
 /// The dial's size.
 const D: f32 = 128.0;
 
@@ -990,8 +980,6 @@ fn Interpolations() -> impl IntoElement {
         )
 }
 
-// --- diffClamp --------------------------------------------------------------
-
 /// The hiding header's height.
 const H: f32 = 52.0;
 
@@ -1100,8 +1088,6 @@ fn HidingHeader() -> impl IntoElement {
                 ),
         )
 }
-
-// --- Layout animation -------------------------------------------------------
 
 /// The layout animations to pick from.
 const PRESETS: [(&str, LayoutAnimation); 3] = [

@@ -88,8 +88,6 @@ impl VelocityTracker {
     }
 }
 
-// --- Drags --------------------------------------------------------------------------
-
 /// What a drag on a view may start.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Candidate {
@@ -346,8 +344,6 @@ impl<V: Clone> Grab<V> {
     }
 }
 
-// --- Presses ------------------------------------------------------------------------
-
 /// Whether `events` hold a press listener.
 pub fn has_press(events: EventMask) -> bool {
     [
@@ -509,8 +505,6 @@ pub fn released_inside(local: Point<Points>, size: Size<Points>, slop: EdgeInset
         && ly <= size.height.0 + slop.bottom.0 + r
 }
 
-// --- States and hover ---------------------------------------------------------------
-
 /// The interaction states a view that tracks `tracked`
 /// ([`crate::MountItem::TrackStates`]) reports: those, and always
 /// `FOCUSED`. The core keeps one keyboard focus per surface and works out
@@ -557,8 +551,6 @@ pub fn hover_changes<'a, V: PartialEq>(
         new.iter().rev().filter(move |v| !old.contains(v)),
     )
 }
-
-// --- Hit testing --------------------------------------------------------------------
 
 /// Whether the core lays out the children of a view of `kind`, so that
 /// they are outside its bounds only in its overflow area.
@@ -616,8 +608,6 @@ pub fn hit_area(
     }
 }
 
-// --- Pans, pinches and rotations ----------------------------------------------------
-
 /// Whether a view pinches / rotates natively or listens to it.
 pub fn transforms(values: &GestureValues, events: EventMask) -> (bool, bool) {
     (
@@ -663,8 +653,6 @@ impl Pinch {
 pub fn zoom_factor(notches: f32) -> f32 {
     ZOOM_STEP.powf(-notches)
 }
-
-// --- Wheels -------------------------------------------------------------------------
 
 /// Whether wheel notches latched to a view at `last` (ms) along
 /// `latched_horizontal` still go there at `time`.
@@ -921,8 +909,6 @@ impl<V: Clone> WheelLatch<V> {
         self.state = None;
     }
 }
-
-// --- The keyboard -------------------------------------------------------------------
 
 /// The views under `root` (itself first) in Tab order: depth first, each
 /// before its children in the order `children` gives them, except that a
